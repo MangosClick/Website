@@ -161,7 +161,7 @@
     $('.qa__i', qa).addEventListener('click', toggle);
   });
 
-  // Pre-pick "What do you need?": contact.html?need=automation, or any form on the automation page.
+  // Pre-pick "What do you need?": /contact?need=automation, or any form on the automation page.
   // Links to the contact page from the automation page carry the choice along.
   const onAutomation = document.body.dataset.page === 'automation';
   const wantNeed = new URLSearchParams(location.search).get('need') || (onAutomation ? 'automation' : '');
@@ -170,7 +170,7 @@
     if (opt) opt.selected = opt.defaultSelected = true;
   });
   if (onAutomation) {
-    const tag = (a) => { if (a.pathname.endsWith('/contact.html') && !a.search) a.search = '?need=automation'; };
+    const tag = (a) => { if (/\/contact(\.html)?$/.test(a.pathname) && !a.search) a.search = '?need=automation'; };
     $$('a[href]').forEach(tag);
     // Links added later (e.g. the chat panel) get tagged as they are clicked
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (a) tag(a); }, true);
@@ -267,9 +267,9 @@
     });
   });
 
-  // Scramble on hover: letters flicker through mixed-script glyphs, then
-  // settle back to the real text from left to right (~320ms in total).
-  const GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユラリルレロワン木水火土金日月山川田人口目0123456789#%&*+=?<>[]{}/|~^';
+  // Scramble on hover: letters flicker through random Latin letters, digits and
+  // symbols, then settle back to the real text from left to right (~320ms in total).
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=?<>[]{}/|~^';
   const DURATION = 320, STEP = 90, HOLD = 0.35;
   const rand = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
   const setupScramble = (el) => {

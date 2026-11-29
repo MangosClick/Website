@@ -10,7 +10,9 @@
   const page = document.body.dataset.page || '';
   const cur = (name) => (page === name ? ' aria-current="page"' : '');
   // Placeholder contact details: replace before publishing
-  const MAIL = 'awin@mangos.click', PHONE = '+91 9061185683', TEL = 'tel:+919061185683';
+  const MAIL = 'awin@mangos.click', PHONE = '+91 6238486584', TEL = 'tel:+916238486584';
+  const IG = 'https://www.instagram.com/mangos.click/', IG_HANDLE = '@mangos.click';
+  const igLink = (cls) => `<a class="${cls}" href="${IG}" target="_blank" rel="noopener">Instagram ${IG_HANDLE}</a>`;
 
   const sprite = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -21,23 +23,24 @@
   <symbol id="star" viewBox="0 0 12 12"><path fill="currentColor" d="m6 .8 1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></symbol>
   <symbol id="menuico" viewBox="0 0 10 10"><path fill="currentColor" d="M0 0h3v3H0zM7 0h3v3H7zM3.5 3.5h3v3h-3z"/></symbol>
   <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
-  <symbol id="ico-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="ico-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="ico-phone"viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 </defs></svg>`;
 
   const parts = {
     header: () => `
 <header class="nav" id="top">
   <span class="nav__progress" id="progress"></span>
-  <a href="index.html" aria-label="MANGOS home">${brand()}</a>
+  <a href="/" aria-label="MANGOS home">${brand()}</a>
   <span class="sep"></span>
   <span class="mono mono--9">Website and Automation studio</span>
   <nav class="nav__links">
-    <a href="index.html"${cur('home')}><span>Home</span><span>Home</span></a>
-    <a href="websites.html"${cur('websites')}><span>Websites</span><span>Websites</span></a>
-    <a href="automation.html" data-soon${cur('automation')}><span>Automation</span><span>Automation</span></a>
-    <a href="about.html"${cur('about')}><span>About</span><span>About</span></a>
+    <a href="/"${cur('home')}><span>Home</span><span>Home</span></a>
+    <a href="/websites"${cur('websites')}><span>Websites</span><span>Websites</span></a>
+    <a href="/automation" data-soon${cur('automation')}><span>Automation</span><span>Automation</span></a>
+    <a href="/about"${cur('about')}><span>About</span><span>About</span></a>
   </nav>
-  <a href="contact.html" class="nav__pill"${cur('contact')}>Get a call back</a>
+  <a href="/contact" class="nav__pill"${cur('contact')}>Get a call back</a>
   <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg class="nav__menu-ico"><use href="#menuico"/></svg><span class="mono">Menu</span></button>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
@@ -46,20 +49,20 @@
     <div class="menu__head"><span class="mono mono--9">Menu · 2026</span><span class="mono mono--9" data-clock>—</span></div>
     <div>
       <nav class="menu__links">
-        <a href="index.html"><span>home</span><span>home</span></a>
-        <a href="websites.html"><span>websites</span><span>websites</span></a>
-        <a href="automation.html" data-soon><span>automation</span><span>automation</span></a>
-        <a href="about.html"><span>about</span><span>about</span></a>
-        <a href="contact.html"><span>contact</span><span>contact</span></a>
+        <a href="/"><span>home</span><span>home</span></a>
+        <a href="/websites"><span>websites</span><span>websites</span></a>
+        <a href="/automation" data-soon><span>automation</span><span>automation</span></a>
+        <a href="/about"><span>about</span><span>about</span></a>
+        <a href="/contact"><span>contact</span><span>contact</span></a>
       </nav>
-      <div class="menu__legal p11"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+      <div class="menu__legal p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
     </div>
     <div class="menu__side"></div>
     <div class="menu__foot">
-      <div><a class="mono" href="${TEL}">${PHONE}</a><a class="menu__mail" href="mailto:${MAIL}">${MAIL}</a></div>
+      <div><a class="mono" href="${TEL}">${PHONE}</a><a class="menu__mail" href="mailto:${MAIL}">${MAIL}</a>${igLink('mono menu__ig')}</div>
       <div>
         <div class="menu__status"><span class="dot-live"></span><p class="p14">Two build slots open<small>Booking new sites this month</small></p></div>
-        <a href="contact.html" class="link-arrow" style="margin-top:16px"><span class="mono">Get a</span><span class="mono mono--w">call back</span><span class="circ">${px}</span></a>
+        <a href="/contact" class="link-arrow" style="margin-top:16px"><span class="mono">Get a</span><span class="mono mono--w">call back</span><span class="circ">${px}</span></a>
       </div>
     </div>
     <p class="menu__copy">© 2026 MANGOS.</p>
@@ -80,7 +83,7 @@
     <div class="r">
       <h2 class="h2 reveal">What we build.</h2>
       <p class="lead reveal">One small team from the first call to launch day. You get a site that looks right, loads fast and brings in enquiries.</p>
-      <div class="reveal">${btn('contact.html', 'Get a call back')}</div>
+      <div class="reveal">${btn('/contact', 'Get a call back')}</div>
     </div>
   </div>
   ${rows.map(([t, d, tags], i) => `
@@ -120,7 +123,7 @@
   <h2 class="h40 reveal">Rather just ask us?</h2>
   <span class="vline"></span>
   <p class="mono reveal">Talk straight to the person building it.</p>
-  <div class="reveal">${btn('contact.html', 'Send a question', 'btn--c')}</div>
+  <div class="reveal">${btn('/contact', 'Send a question', 'btn--c')}</div>
 </section>`;
     },
 
@@ -133,7 +136,7 @@
   <span class="vline"></span>
   <p class="lead reveal">Tell us what you sell and who buys it. On the first call we'll suggest the right site, a timeline and a fixed price, in plain words.</p>
   <div class="cta__pair reveal"><span class="cta__face img" data-img="${pic('tbd-portrait', 300, 300)}"></span><span class="cta__plus"></span><span class="cta__you mono mono--w">You</span></div>
-  <a href="contact.html" class="link-arrow reveal"><span class="mono">Get a</span><span class="mono mono--w">call back</span><span class="circ">${px}</span></a>
+  <a href="/contact" class="link-arrow reveal"><span class="mono">Get a</span><span class="mono mono--w">call back</span><span class="circ">${px}</span></a>
 </section>`,
 
     project: () => `
@@ -148,7 +151,7 @@
         <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option value="automation" data-ok="your custom automation build">Custom automation builds</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
         <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
       </div>
-      <div class="form__foot"><button class="btn" type="submit"><span class="btn__label"><span>Send request</span><span>Send request</span></span><span class="btn__sq">${px}</span></button><p class="p11">By sending this you accept our<br/><a class="mono--w" href="terms.html">Terms</a> and <a class="mono--w" href="privacy.html">Privacy Policy</a>.</p></div>
+      <div class="form__foot"><button class="btn" type="submit"><span class="btn__label"><span>Send request</span><span>Send request</span></span><span class="btn__sq">${px}</span></button><p class="p11">By sending this you accept our<br/><a class="mono--w" href="/terms">Terms</a> and <a class="mono--w" href="/privacy">Privacy Policy</a>.</p></div>
       <div class="form__ok" role="status" tabindex="-1" hidden>
         <span class="form__tick"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></span>
         <p class="mono">Request sent</p>
@@ -169,9 +172,10 @@
   <div class="footer__body">
     <a class="footer__mail" href="mailto:${MAIL}">${MAIL}</a>
     <a class="mono mono--11" href="${TEL}">${PHONE}</a>
-    <nav class="tags"><a class="tag" href="index.html">Home</a><a class="tag" href="websites.html">Websites</a><a class="tag" href="automation.html">Automation · Soon</a><a class="tag" href="about.html">About</a><a class="tag" href="contact.html">Contact</a></nav>
+    ${igLink('mono mono--11')}
+    <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Websites</a><a class="tag" href="/automation">Automation · Soon</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
     <p class="p11 footer__copy">© 2026 MANGOS.<br/>All rights reserved.</p>
-    <div class="footer__links p11"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    <div class="footer__links p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
   </div>
 </footer>`,
   };

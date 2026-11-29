@@ -14,7 +14,7 @@
     contact: ['Not sure what to pick? I can help 🙂', 'Got a question before you send?'],
   };
   const IDLE_MS = 6000;
-  const WHATSAPP = 'https://wa.me/919061185683?text=' + encodeURIComponent('Hi MANGOS! I have a question about a website.');
+  const WHATSAPP = 'https://wa.me/916238486584?text=' + encodeURIComponent('Hi MANGOS! I have a question about a website.');
   const WA_ICON = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>';
 
   // Bot text: **key facts** become orange tags; emails and phone numbers become links
@@ -62,7 +62,7 @@
     <input class="mchat__input" name="q" maxlength="500" placeholder="Ask me anything about your website…" aria-label="Your message" required>
     <button class="mchat__send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </form>
-  <p class="mchat__note mono mono--9">AI assistant · can make mistakes · <a href="/contact.html">talk to a person</a></p>
+  <p class="mchat__note mono mono--9">AI assistant · can make mistakes · <a href="/contact">talk to a person</a></p>
 </section>
 <div class="mchat__tip" aria-live="polite">
   <button class="mchat__tip-text" type="button"></button>
@@ -79,11 +79,12 @@
   const chips = $('.mchat__chips'), form = $('.mchat__form'), input = $('.mchat__input');
   let busy = false;
 
-  const herePage = () => location.pathname.split('/').pop() || 'index.html';
+  // Clean page path: '/', '/websites', ... (also when a .html URL was opened)
+  const herePage = () => location.pathname.replace(/(index)?(\.html)?$/, '') || '/';
 
   // Same page: glide to the section (main.js handles #anchors). Other page: load it.
   const goTo = (href) => {
-    const [pageName, hash] = href.split('#');
+    const [pageName = '', hash] = href.split('#');
     // Already on this page, or the section is here too (FAQ, services and the
     // enquiry form appear on several pages): glide to it instead of leaving.
     if (pageName === herePage() || (hash && document.getElementById(hash))) {
@@ -96,7 +97,7 @@
     } else {
       state.open = !phone.matches;
       save();
-      location.href = '/' + href;
+      location.href = href;
     }
   };
 
@@ -119,7 +120,7 @@
     if (m.link) {
       const a = document.createElement('a');
       a.className = 'mchat__link mchat__link--go';
-      a.href = '/' + m.link.href;
+      a.href = m.link.href;
       a.innerHTML = '<span class="mono mono--w"></span><span class="mchat__circ"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
       a.firstChild.textContent = m.link.label;
       a.addEventListener('click', (e) => { e.preventDefault(); goTo(m.link.href); });
@@ -217,7 +218,7 @@
       data = await res.json();
       if (!data.reply) throw new Error();
     } catch (e) {
-      data = { reply: "Give me a second to reconnect! 🙂 Meanwhile the team is happy to help: **WhatsApp us** on +91 9061185683 or try me again in a moment.", link: null };
+      data = { reply: "Give me a second to reconnect! 🙂 Meanwhile the team is happy to help: **WhatsApp us** on +91 6238486584 or try me again in a moment.", link: null };
     }
     typing.remove();
     const reply = { role: 'assistant', content: data.reply, link: data.link || null };

@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:page(websites|automation|about|contact|privacy|terms).html", "destination": "/:page", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/:page(websites|automation|about|contact|privacy|terms)", "destination": "/:page.html" }
+  ]
+}

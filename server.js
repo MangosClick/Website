@@ -56,6 +56,15 @@ http.createServer((req, res) => {
   if (urlPath === '/api/chat') return chat(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
 
+  // Clean URLs, same as vercel.json: /about serves about.html, /about.html redirects to /about
+  const page = urlPath.match(/^\/([\w-]+)(\.html)?$/);
+  if (page && page[2] && page[1] !== '404') {
+    const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.writeHead(308, { Location: (page[1] === 'index' ? '/' : '/' + page[1]) + query });
+    return res.end();
+  }
+  if (page) urlPath += '.html';
+
   // Folder URLs (e.g. /demos/halden/) serve that folder's index.html
   const file = path.join(ROOT, urlPath.endsWith('/') ? urlPath + 'index.html' : urlPath);
   const rel = path.relative(ROOT, file);
