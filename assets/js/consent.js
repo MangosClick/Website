@@ -50,8 +50,8 @@
     box.setAttribute('aria-label', 'Privacy notice');
     box.tabIndex = -1;
     box.innerHTML =
-      '<p class="consent__title mono mono--w">Your data, simply put</p>' +
-      '<p class="consent__text p13">We\'d like to use Google Analytics cookies to see which pages help visitors. Chats with Mango go to our AI provider, Groq, to write replies. Forms send us only what you type.</p>' +
+      '<p class="consent__title mono mono--w">We value your privacy</p>' +
+      '<p class="consent__text p13">We use cookies to improve your experience and understand how our site is used. Click Accept to allow analytics cookies, or Decline to continue without them.</p>' +
       '<div class="consent__row">' +
       '<a class="consent__link p11" href="/privacy">Privacy Policy</a>' +
       '<div class="consent__btns">' +
