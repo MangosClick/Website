@@ -62,7 +62,7 @@
     <input class="mchat__input" name="q" maxlength="500" placeholder="Ask me anything about your website…" aria-label="Your message" required>
     <button class="mchat__send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </form>
-  <p class="mchat__note mono mono--9">AI assistant · can make mistakes · <a href="/contact">talk to a person</a></p>
+  <p class="mchat__note mono mono--9">AI assistant (Groq) · can make mistakes · no private details please · <a href="/contact">talk to a person</a></p>
 </section>
 <div class="mchat__tip" aria-live="polite">
   <button class="mchat__tip-text" type="button"></button>

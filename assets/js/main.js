@@ -235,11 +235,44 @@
     });
   }
 
-  // Forms (front-end only: validate, then swap the fields for a thank-you panel)
+  // Forms: validate, email the enquiry to MANGOS via Web3Forms (key in partials.js),
+  // then swap the fields for a thank-you panel. If sending fails, say so and offer
+  // WhatsApp (pre-filled with their details) and email instead of a false "sent".
+  const { MAIL, PHONE, WA, FORM_KEY } = window.tbd?.site || {};
+  const SEND_TIMEOUT_MS = 15000, MAX_WA_VALUE = 800;
+  const sendEnquiry = async (data) => {
+    if (!FORM_KEY) throw new Error('Web3Forms key not set in partials.js');
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...data, access_key: FORM_KEY, subject: `New enquiry from ${data.name} · mangos.click`, from_name: 'MANGOS website', page: location.pathname }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+  };
+  const enquiryText = (data) => ['Hi MANGOS! My enquiry from the website:', ...Object.entries(data).filter(([k, v]) => v && k !== 'botcheck').map(([k, v]) => `${k}: ${String(v).slice(0, MAX_WA_VALUE)}`)].join('\n');
+  const showSendError = (form, data) => {
+    let err = $('.form__err', form);
+    if (!err) {
+      err = document.createElement('p');
+      err.className = 'form__err p13';
+      err.setAttribute('role', 'alert');
+      $('.form__foot', form).after(err);
+    }
+    const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+    err.replaceChildren('Sorry, that did not go through. ', link(`${WA}?text=${encodeURIComponent(enquiryText(data))}`, 'Send it on WhatsApp'), ` (${PHONE}) or email `, link(`mailto:${MAIL}`, MAIL), '.');
+    err.hidden = false;
+  };
   $$('[data-form]').forEach((form) => {
     const msg = $('.form__ok', form);
-    form.addEventListener('submit', (e) => {
+    // Honeypot: hidden from people, bots tick it, Web3Forms drops those submissions
+    form.insertAdjacentHTML('afterbegin', '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (form.classList.contains('is-sending')) return;
+      const oldErr = $('.form__err', form);
+      if (oldErr) oldErr.hidden = true;
       let ok = true;
       $$('input[required]', form).forEach((inp) => {
         const bad = !inp.value.trim() || (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(inp.value));
@@ -247,6 +280,25 @@
         if (bad) ok = false;
       });
       if (!ok) return;
+      const needSel = form.elements.namedItem('need');
+      const data = { ...Object.fromEntries(new FormData(form)), ...(needSel && { need: needSel.options[needSel.selectedIndex].textContent.trim() }) };
+      const submit = $('button[type="submit"]', form);
+      form.classList.add('is-sending');
+      submit.disabled = true;
+      try {
+        await sendEnquiry(data);
+      } catch (err) {
+        console.error('[form] enquiry not sent:', err.message);
+        showSendError(form, data);
+        submit.disabled = false;
+        submit.focus();
+        return;
+      } finally {
+        form.classList.remove('is-sending');
+        submit.disabled = false;
+      }
+      const errBox = $('.form__err', form);
+      if (errBox) errBox.hidden = true;
       if (msg) {
         const first = (form.elements.namedItem('name')?.value || '').trim().split(/\s+/)[0];
         const slot = $('[data-ok-name]', msg);
@@ -263,7 +315,7 @@
     $('[data-ok-again]', form)?.addEventListener('click', () => {
       form.classList.remove('is-sent');
       msg.hidden = true;
-      $('input', form)?.focus();
+      $('input[name="name"]', form)?.focus();
     });
   });
 

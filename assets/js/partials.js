@@ -12,6 +12,11 @@
   // Placeholder contact details: replace before publishing
   const MAIL = 'awin@mangos.click', PHONE = '+91 6238486584', TEL = 'tel:+916238486584';
   const IG = 'https://www.instagram.com/mangos.click/', IG_HANDLE = '@mangos.click';
+  const WA = 'https://wa.me/916238486584';
+  // Google Analytics Measurement ID (G-XXXXXXXXXX). Loads only after a visitor accepts the privacy notice.
+  const GA_ID = '';
+  // Web3Forms access key: form enquiries are emailed to the address the key was created with.
+  const FORM_KEY = '';
   const igLink = (cls) => `<a class="${cls}" href="${IG}" target="_blank" rel="noopener">Instagram ${IG_HANDLE}</a>`;
 
   const sprite = `
@@ -146,10 +151,11 @@
     <form class="project__body" data-form novalidate>
       <h2 class="h2 reveal">Start a project.</h2>
       <div class="fields">
-        <label class="field"><span class="field__l">${px}<span class="mono mono--w">Name</span></span><input name="name" placeholder="Priya Sharma" required /></label>
-        <label class="field"><span class="field__l">${px}<span class="mono mono--w">Email</span></span><input name="email" type="email" placeholder="you@business.com" required /></label>
-        <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option value="automation" data-ok="your custom automation build">Custom automation builds</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
-        <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
+        <label class="field"><span class="field__l">${px}<span class="mono mono--w">Name</span></span><input name="name" placeholder="Priya Sharma" maxlength="80" required /></label>
+        <label class="field"><span class="field__l">${px}<span class="mono mono--w">Email</span></span><input name="email" type="email" placeholder="you@business.com" maxlength="120" required /></label>
+        <label class="field"><span class="field__l">${px}<span class="mono mono--w">Company name</span></span><input name="company" placeholder="Sharma Dental Clinic" autocomplete="organization" maxlength="120" /></label>
+        <label class="field"><span class="field__l">${px}<span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option value="automation" data-ok="your custom automation build">Custom automation builds</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
+        <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" maxlength="2000" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
       </div>
       <div class="form__foot"><button class="btn" type="submit"><span class="btn__label"><span>Send request</span><span>Send request</span></span><span class="btn__sq">${px}</span></button><p class="p11">By sending this you accept our<br/><a class="mono--w" href="/terms">Terms</a> and <a class="mono--w" href="/privacy">Privacy Policy</a>.</p></div>
       <div class="form__ok" role="status" tabindex="-1" hidden>
@@ -175,7 +181,7 @@
     ${igLink('mono mono--11')}
     <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Websites</a><a class="tag" href="/automation">Automation · Soon</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
     <p class="p11 footer__copy">© 2026 MANGOS.<br/>All rights reserved.</p>
-    <div class="footer__links p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+    <div class="footer__links p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><button type="button" data-consent-open>Cookie settings</button></div>
   </div>
 </footer>`,
   };
@@ -185,5 +191,5 @@
     const make = parts[el.dataset.part];
     if (make) el.outerHTML = make(el);
   });
-  window.tbd = { btn, brand, kicker, pic, px };
+  window.tbd = { btn, brand, kicker, pic, px, site: { MAIL, PHONE, WA, GA_ID, FORM_KEY } };
 })();

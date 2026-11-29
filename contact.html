@@ -31,11 +31,12 @@
   </div>
   <form class="glass reveal" data-form novalidate>
     <div class="fields">
-      <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Name</span></span><input name="name" placeholder="Priya Sharma" required /></label>
-      <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Email</span></span><input name="email" type="email" placeholder="you@business.com" required /></label>
+      <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Name</span></span><input name="name" placeholder="Priya Sharma" maxlength="80" required /></label>
+      <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Email</span></span><input name="email" type="email" placeholder="you@business.com" maxlength="120" required /></label>
+      <label class="field field--full"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Company name</span></span><input name="company" placeholder="Sharma Dental Clinic" autocomplete="organization" maxlength="120" /></label>
       <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option value="automation" data-ok="your custom automation build">Custom automation builds</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
       <label class="field"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">When do you want to start?</span></span><select name="when"><option>As soon as possible</option><option>Within a month</option><option>Next quarter</option><option>Just exploring</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
-      <label class="field field--full"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
+      <label class="field field--full"><span class="field__l"><svg><use href="#px"/></svg><span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" maxlength="2000" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
     </div>
     <div class="form__foot"><button class="btn" type="submit"><span class="btn__label"><span>Send request</span><span>Send request</span></span><span class="btn__sq"><svg><use href="#px"/></svg></span></button><p class="p11">By sending this you accept our<br/><a class="mono--w" href="/terms">Terms</a> and <a class="mono--w" href="/privacy">Privacy Policy</a>.</p></div>
     <div class="form__ok" role="status" tabindex="-1" hidden>
@@ -57,5 +58,6 @@
 <script src="assets/js/partials.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/chat.js"></script>
+<script src="assets/js/consent.js"></script>
 </body>
 </html>
