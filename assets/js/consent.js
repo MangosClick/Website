@@ -13,14 +13,16 @@
   const readChoice = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const saveChoice = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* blocked: asks again next visit */ } };
 
-  let gaLoaded = false;
   const loadAnalytics = () => {
     if (!GA_ID) return;
     window['ga-disable-' + GA_ID] = false;   // re-accepting after a decline switches GA back on
-    if (gaLoaded) return;
-    gaLoaded = true;
+    // Already loaded (accepted earlier in this page): just grant analytics again
+    if (window.gtag) { window.gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    // Consent Mode v2: no ads run here, so the ad signals stay denied; only analytics is granted
+    window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', GA_ID);
     const s = document.createElement('script');
@@ -32,6 +34,7 @@
   // Decline: switch GA off and remove the _ga cookies (host, parent domain, and no domain)
   const stopAnalytics = () => {
     if (GA_ID) window['ga-disable-' + GA_ID] = true;
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
     const host = location.hostname;
     const bare = host.replace(/^www\./, '');
     const domains = ['', '; domain=' + host, '; domain=.' + host, '; domain=.' + bare];

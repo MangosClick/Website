@@ -14,7 +14,7 @@
   const IG = 'https://www.instagram.com/mangos.click/', IG_HANDLE = '@mangos.click';
   const WA = 'https://wa.me/916238486584';
   // Google Analytics Measurement ID (G-XXXXXXXXXX). Loads only after a visitor accepts the privacy notice.
-  const GA_ID = '';
+  const GA_ID = 'G-T30RMDZK9Q';
   // Web3Forms access key: form enquiries are emailed to the address the key was created with.
   const FORM_KEY = 'bb39937a-8fc1-4b5b-9cd2-149a67a0c25d';
   const igLink = (cls) => `<a class="${cls}" href="${IG}" target="_blank" rel="noopener">Instagram ${IG_HANDLE}</a>`;
