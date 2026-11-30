@@ -53,11 +53,15 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://picsum.photos" />
+  <link rel="preconnect" href="https://fastly.picsum.photos" />
+  <link rel="preload" as="image" href="https://picsum.photos/seed/tbd-hero-a/1800/1100.webp?grayscale" media="(min-width: 810px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="https://picsum.photos/seed/tbd-hero-a/700/1100.webp?grayscale" media="(max-width: 809px)" fetchpriority="high" />
   <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <script>(function(){var d=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches,s=null;try{s=sessionStorage.getItem("tbd-loaded")}catch(e){}if(!s&&!r)d.classList.add("is-loading")})();</script>
+  <script>(function(){var d=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches,s=null;try{s=sessionStorage.getItem("tbd-loaded")}catch(e){}if(!s&&!r&&!matchMedia("(max-width: 809px)").matches)d.classList.add("is-loading")})();</script>
   <link rel="stylesheet" href="assets/css/style.css" />
-<script src="/assets/js/gtm.js"></script>
+<script src="/assets/js/gtm.js" defer></script>
 </head>
 <body data-page="home">
 <div data-part="header"></div>
@@ -66,7 +70,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero__bg">
-    <div class="hero__slide is-on" style="--img:url('https://picsum.photos/seed/tbd-hero-a/1800/1100?grayscale')"></div>
+    <div class="hero__slide is-on" style="--img:url('https://picsum.photos/seed/tbd-hero-a/1800/1100.webp?grayscale');--img-m:url('https://picsum.photos/seed/tbd-hero-a/700/1100.webp?grayscale')"></div>
     <div class="hero__slide" data-img-late="https://picsum.photos/seed/tbd-hero-b/1800/1100?grayscale"></div>
     <div class="hero__slide" data-img-late="https://picsum.photos/seed/tbd-hero-c/1800/1100?grayscale"></div>
     <span class="grain"></span>

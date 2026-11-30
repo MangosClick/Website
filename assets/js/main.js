@@ -25,7 +25,8 @@
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
   };
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // First read waits for load so it does not force a layout while the page is still being built
+  document.readyState === 'complete' ? onScroll() : addEventListener('load', onScroll, { once: true });
 
   // Smooth "rolling" scroll. lerp 0.1 matches the reference: one wheel tick
   // glides out over ~0.8s with an exponential ease-out.
