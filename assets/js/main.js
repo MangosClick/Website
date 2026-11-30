@@ -15,7 +15,8 @@
     }), { rootMargin: '800px 0px' });
     lazy.forEach((el) => imgIO.observe(el));
   } else lazy.forEach((el) => setImg(el, el.dataset.img));
-  const late = () => $$('[data-img-late]').forEach((el) => setImg(el, el.dataset.imgLate));
+  const phone = matchMedia('(max-width: 809px)');
+  const late = () => $$('[data-img-late]').forEach((el) => setImg(el, (phone.matches && el.dataset.imgLateM) || el.dataset.imgLate));
   document.readyState === 'complete' ? late() : addEventListener('load', late, { once: true });
 
   // Scroll progress line in the header
@@ -375,7 +376,7 @@
   // in a diagonal wave. Runs once per session (flag set in each page's <head>).
   if (isLoading) {
     const root = document.documentElement;
-    const COUNT_MS = 2300, HOLD_MS = 450, COLS = 10;
+    const COUNT_MS = 1300, HOLD_MS = 450, COLS = 10;
     const loader = document.createElement('div');
     loader.className = 'loader';
     loader.setAttribute('aria-hidden', 'true');
