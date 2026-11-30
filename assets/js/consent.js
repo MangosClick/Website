@@ -75,7 +75,8 @@
 
   // First visit: wait for the intro loader to clear, then ask
   const ask = () => setTimeout(show, SHOW_DELAY_MS);
-  if (!root.classList.contains('is-loading')) { ask(); return; }
+  // (this script can start after the loader already fired tbd:loaded, so also check the loader has exited)
+  if (!root.classList.contains('is-loading') || document.querySelector('.loader.is-out')) { ask(); return; }
   let asked = false;
   const askOnce = () => { if (asked) return; asked = true; ask(); };
   addEventListener('tbd:loaded', askOnce, { once: true });

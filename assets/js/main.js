@@ -9,6 +9,17 @@
     document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
   };
 
+  // Chat bubble and privacy notice are not needed for the first paint: load them once the page has loaded.
+  // async = false keeps their order (chat first).
+  const LATE_SCRIPTS = ['/assets/js/chat.js', '/assets/js/consent.js'];
+  const loadLate = () => LATE_SCRIPTS.forEach((src) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    document.body.appendChild(s);
+  });
+  document.readyState === 'complete' ? loadLate() : addEventListener('load', loadLate, { once: true });
+
   // Background photos: [data-img] loads as it nears the screen, [data-img-late]
   // (extra hero slides) once the page has loaded, so the first screen comes in first
   const setImg = (el, url) => el.style.setProperty('--img', `url('${url}')`);
