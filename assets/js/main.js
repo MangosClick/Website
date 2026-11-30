@@ -2,6 +2,12 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hero motion (word rotator, slideshow) starts a few seconds after load, so the first paint stays still
+  const MOTION_DELAY_MS = 3000;
+  const afterLoad = (fn) => {
+    const go = () => setTimeout(fn, MOTION_DELAY_MS);
+    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+  };
 
   // Background photos: [data-img] loads as it nears the screen, [data-img-late]
   // (extra hero slides) once the page has loaded, so the first screen comes in first
@@ -88,7 +94,7 @@
     const fit = () => (swap.style.width = measure(words[wi]) + padX() + 'px');
     document.fonts ? document.fonts.ready.then(fit) : fit();
     addEventListener('resize', fit);
-    if (!reduced) setInterval(() => {
+    if (!reduced) afterLoad(() => setInterval(() => {
       wi = (wi + 1) % words.length;
       const old = swap.firstElementChild;
       const next = document.createElement('span');
@@ -99,7 +105,7 @@
       swap.appendChild(next);
       fit();
       setTimeout(() => { old.remove(); next.className = ''; next.style.cssText = ''; }, 460);
-    }, 2600);
+    }, 2600));
   }
 
   // Hero background slides + dots
@@ -113,7 +119,7 @@
     };
     const auto = () => { clearInterval(timer); timer = setInterval(() => show((si + 1) % slides.length), 6000); };
     dots.forEach((d, k) => d.addEventListener('click', () => { show(k); auto(); }));
-    auto();
+    afterLoad(auto);
   }
 
   // Tick meters
