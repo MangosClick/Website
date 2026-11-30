@@ -36,7 +36,7 @@ const HEADERS = {
     "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: https://picsum.photos https://fastly.picsum.photos https://*.google-analytics.com https://*.googletagmanager.com",
+    "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
     "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     'frame-src https://www.google.com https://maps.google.com',
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'",

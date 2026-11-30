@@ -1,8 +1,7 @@
 // Shared page sections. Each <div data-part="name"></div> is replaced with the
-// matching template below, synchronously, before main.js wires up behaviour.
+// matching template below: the header at once, the rest after the first frame (see the end of this file).
 (() => {
   const px = '<svg><use href="#px"/></svg>';
-  const pic = (seed, w, h, gray = true) => `https://picsum.photos/seed/${seed}/${w}/${h}${gray ? '?grayscale' : ''}`;
   const btn = (href, label, extra = '') =>
     `<a href="${href}" class="btn ${extra}"><span class="btn__label"><span>${label}</span><span>${label}</span></span><span class="btn__sq">${px}</span></a>`;
   const brand = (cls = '') => `<span class="brand ${cls}"><svg class="brand__mark"><use href="#logo"/></svg><span class="brand__word">MANGOS</span></span>`;
@@ -132,13 +131,13 @@
 
     cta: () => `
 <section class="cta">
-  <div class="cta__img img" data-img="${pic('tbd-cta', 1800, 1100)}"></div><span class="grain"></span>
+  <div class="cta__img img" data-img="/assets/img/photos/cta-1600.webp" data-img-m="/assets/img/photos/cta-700.webp"></div><span class="grain"></span>
   ${brand('reveal')}
   <p class="mono reveal">Still without a proper website?</p>
   <h2 class="h2c reveal">Bring us your business. We'll bring it online.</h2>
   <span class="vline"></span>
   <p class="lead reveal">Tell us what you sell and who buys it. On the first call we'll suggest the right site, a timeline and a fixed price, in plain words.</p>
-  <div class="cta__pair reveal"><span class="cta__face img" data-img="${pic('tbd-portrait', 300, 300)}"></span><span class="cta__plus"></span><span class="cta__you mono mono--w">You</span></div>
+  <div class="cta__pair reveal"><span class="cta__face img" data-img="/assets/img/photos/face-240.webp"></span><span class="cta__plus"></span><span class="cta__you mono mono--w">You</span></div>
   <a href="/contact" class="link-arrow reveal"><span class="mono">Get a</span><span class="mono mono--w">call back</span><span class="circ">${px}</span></a>
 </section>`,
 
@@ -169,7 +168,7 @@
 
     footer: (el) => `
 <footer class="footer ${el.dataset.variant === 'gap' ? 'footer--gap' : 'footer--join'}">
-  <div class="footer__img img" data-img="${pic('tbd-hero-a', 1000, 700)}">
+  <div class="footer__img img" data-img="/assets/img/photos/footer-1000.webp" data-img-m="/assets/img/photos/footer-600.webp">
     <span class="grain"></span><span class="footer__dots"></span>
     <div class="footer__brand">${brand()}<span class="sep"></span><span class="mono mono--9 mono--w">Website and Automation studio</span></div>
   </div>
@@ -185,9 +184,22 @@
   };
 
   document.body.insertAdjacentHTML('afterbegin', sprite);
-  document.querySelectorAll('[data-part]').forEach((el) => {
+  const mountAll = (selector) => document.querySelectorAll(selector).forEach((el) => {
     const make = parts[el.dataset.part];
     if (make) el.outerHTML = make(el);
   });
-  window.tbd = { btn, brand, kicker, pic, px, site: { MAIL, PHONE, WA, FORM_KEY } };
+  // Paint first: only the header (above the fold) is injected now. Every other part is injected after the
+  // first frame, then window.tbd.parts is set and 'tbd:parts' fires so main.js can wire them up.
+  mountAll('[data-part="header"]');
+  window.tbd = { btn, brand, kicker, px, site: { MAIL, PHONE, WA, FORM_KEY }, parts: false };
+  let mounted = false;
+  const mountRest = () => {
+    if (mounted) return;
+    mounted = true;
+    mountAll('[data-part]');
+    window.tbd.parts = true;
+    dispatchEvent(new Event('tbd:parts'));
+  };
+  requestAnimationFrame(() => setTimeout(mountRest, 0));
+  setTimeout(mountRest, 1000);   // a background tab pauses rAF: mount anyway
 })();

@@ -161,8 +161,10 @@ a.tag:hover, .tag.is-on { background: var(--white); color: var(--bg); }
 .menu__side { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
 .menu__status { display: flex; align-items: center; gap: 8px; }
 .menu__status small { display: block; font-size: 9px; color: var(--muted); }
-.dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 194, 71,.6); } 70% { box-shadow: 0 0 0 8px rgba(255, 194, 71,0); } 100% { box-shadow: 0 0 0 0 rgba(255, 194, 71,0); } }
+/* The pulse ring is a pseudo-element that scales and fades (compositor only), not an animated box-shadow */
+.dot-live { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.dot-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 194, 71, .6); opacity: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(var(--pulse-scale, 3.3)); opacity: 0; } }
 .menu__foot { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: end; margin-top: 60px; }
 .menu__foot a.mono, .menu__mail { display: block; width: max-content; }
 .menu__mail { font-size: 20px; letter-spacing: -.01em; margin-top: 6px; transition: color .2s var(--ease); }
@@ -607,8 +609,8 @@ html.is-loading.loader-mounted::after { display: none; }
 }
 
 @media (max-width: 809px) {
-  /* Phones get a smaller hero photo when the page provides one (--img-m, see index.html) */
-  .hero__slide { background-image: var(--img-m, var(--img)); }
+  /* Phones get a smaller photo when the page provides one (--img-m, see index.html and the page heroes) */
+  .hero__slide, .img { background-image: var(--img-m, var(--img)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -654,7 +656,7 @@ a[data-soon]::after { content: "Soon"; display: inline-flex; align-items: center
 .mchat__title { flex: 1; min-width: 0; }
 .mchat__title p { font-size: 15px; font-weight: 500; letter-spacing: -.02em; }
 .mchat__title .mono { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.mchat__title .dot-live { width: 6px; height: 6px; }
+.mchat__title .dot-live { width: 6px; height: 6px; --pulse-scale: 3.7; }
 .mchat__close { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: background .2s var(--ease), color .2s var(--ease); }
 .mchat__close svg { width: 18px; height: 18px; }
 @media (hover: hover) { .mchat__close:hover { background: rgba(255, 255, 255, .08); color: var(--white); } }
