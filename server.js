@@ -43,9 +43,12 @@ const HEADERS = {
   ].join('; '),
 };
 
+// Demo sites are examples, not real businesses: keep them out of search results (mirrors vercel.json)
+const robotsFor = (p) => (/^\/demos(\/|$)/.test(p) ? { 'X-Robots-Tag': 'noindex, nofollow' } : {});
+
 function notFound(req, res) {
   fs.readFile(path.join(ROOT, '404.html'), (err, page) => {
-    res.writeHead(404, { ...HEADERS, 'Content-Type': TYPES['.html'] });
+    res.writeHead(404, { ...HEADERS, ...robotsFor(req.url.split('?')[0]), 'Content-Type': TYPES['.html'] });
     res.end(err || req.method === 'HEAD' ? undefined : page);
   });
 }
@@ -75,7 +78,7 @@ http.createServer((req, res) => {
     const ext = path.extname(file).toLowerCase();
     // Always revalidate so edits show up at once; unchanged files answer 304 with no body
     const etag = `"${st.size.toString(36)}-${st.mtimeMs.toString(36)}"`;
-    const head = { ...HEADERS, 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', ETag: etag };
+    const head = { ...HEADERS, ...robotsFor(urlPath), 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', ETag: etag };
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, head); return res.end(); }
     fs.readFile(file, (e2, data) => {
       if (e2) return notFound(req, res);
