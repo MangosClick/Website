@@ -35,11 +35,14 @@
     document.body.appendChild(box);
   };
 
-  const show = (fromUser) => {
+  // instant: no entrance transition, so a notice that belongs to the first paint is simply there
+  const show = (fromUser, instant) => {
     if (!box) build();
     clearTimeout(hideTimer);
+    if (instant) box.style.transition = 'none';
     void box.offsetWidth;   // commit the hidden state first so the first reveal animates
     box.classList.add('is-on');
+    if (instant) { void box.offsetWidth; box.style.transition = ''; }   // applied with no transition, then restored
     if (fromUser) setTimeout(() => box.focus({ preventScroll: true }), 50);
   };
 
@@ -73,10 +76,12 @@
   const stored = readChoice();
   if (stored === 'yes' || stored === 'no') return;   // gtm.js already acted on a stored 'yes'
 
-  // First visit: wait for the intro loader to clear, then ask
+  // First visit. Without the intro loader (phones, repeat visits) the notice is part of the first paint:
+  // show it at once. With the loader, wait for it to clear, then ask after a short beat.
+  if (!root.classList.contains('is-loading')) { show(false, true); return; }
   const ask = () => setTimeout(show, SHOW_DELAY_MS);
-  // (this script can start after the loader already fired tbd:loaded, so also check the loader has exited)
-  if (!root.classList.contains('is-loading') || document.querySelector('.loader.is-out')) { ask(); return; }
+  // already exiting: tbd:loaded has fired, so do not wait for it
+  if (document.querySelector('.loader.is-out')) { ask(); return; }
   let asked = false;
   const askOnce = () => { if (asked) return; asked = true; ask(); };
   addEventListener('tbd:loaded', askOnce, { once: true });

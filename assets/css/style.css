@@ -514,6 +514,8 @@ html.is-loading::after { content: ""; position: fixed; inset: 0; z-index: 9998; 
 html.is-loading.loader-mounted::after { display: none; }
 /* The page grows when the delayed parts mount; reserving the scrollbar width up front stops the viewport (and the fixed loader tiles) shifting then */
 html { scrollbar-gutter: stable; }
+html { transition: background-color .4s var(--ease); }
+html.is-loading { background: var(--surface); }   /* the reserved gutter beside the loader matches it, and fades out with it */
 @keyframes loaderFailsafe { to { visibility: hidden; } }
 .loader { position: fixed; inset: 0; z-index: 9999; pointer-events: auto; }
 .loader__tiles { position: absolute; inset: 0; display: grid; }
