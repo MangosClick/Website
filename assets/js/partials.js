@@ -13,8 +13,6 @@
   const MAIL = 'awin@mangos.click', PHONE = '+91 6238486584', TEL = 'tel:+916238486584';
   const IG = 'https://www.instagram.com/mangos.click/', IG_HANDLE = '@mangos.click';
   const WA = 'https://wa.me/916238486584';
-  // Google Analytics Measurement ID (G-XXXXXXXXXX). Loads only after a visitor accepts the privacy notice.
-  const GA_ID = 'G-T30RMDZK9Q';
   // Web3Forms access key: form enquiries are emailed to the address the key was created with.
   const FORM_KEY = 'bb39937a-8fc1-4b5b-9cd2-149a67a0c25d';
   const igLink = (cls) => `<a class="${cls}" href="${IG}" target="_blank" rel="noopener">Instagram ${IG_HANDLE}</a>`;
@@ -191,5 +189,5 @@
     const make = parts[el.dataset.part];
     if (make) el.outerHTML = make(el);
   });
-  window.tbd = { btn, brand, kicker, pic, px, site: { MAIL, PHONE, WA, GA_ID, FORM_KEY } };
+  window.tbd = { btn, brand, kicker, pic, px, site: { MAIL, PHONE, WA, FORM_KEY } };
 })();

@@ -1,49 +1,16 @@
-// Privacy notice + Google Analytics consent. Analytics loads only after "Accept"
-// (and only if GA_ID is set in partials.js). The choice is remembered in localStorage;
-// the footer "Cookie settings" button reopens the notice.
+// Privacy notice + analytics consent. Analytics (Google Tag Manager, assets/js/gtm.js) loads
+// only after "Accept". The choice is remembered in localStorage; the footer "Cookie settings"
+// button reopens the notice.
 (() => {
   const KEY = 'mangos-consent';
   const SHOW_DELAY_MS = 600;      // beat after the page (or the intro loader) settles
   const FAILSAFE_MS = 6000;       // show anyway if the loader event never arrives
   const HIDE_MS = 500;            // matches the CSS transition, then focus can move on
   const root = document.documentElement;
-  const GA_ID = (window.tbd && window.tbd.site && window.tbd.site.GA_ID) || '';
 
   // Storage can be blocked: the page must work without it
   const readChoice = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const saveChoice = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* blocked: asks again next visit */ } };
-
-  const loadAnalytics = () => {
-    if (!GA_ID) return;
-    window['ga-disable-' + GA_ID] = false;   // re-accepting after a decline switches GA back on
-    // Already loaded (accepted earlier in this page): just grant analytics again
-    if (window.gtag) { window.gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    // Consent Mode v2: no ads run here, so the ad signals stay denied; only analytics is granted
-    window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
-    document.head.appendChild(s);
-  };
-
-  // Decline: switch GA off and remove the _ga cookies (host, parent domain, and no domain)
-  const stopAnalytics = () => {
-    if (GA_ID) window['ga-disable-' + GA_ID] = true;
-    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    const host = location.hostname;
-    const bare = host.replace(/^www\./, '');
-    const domains = ['', '; domain=' + host, '; domain=.' + host, '; domain=.' + bare];
-    document.cookie.split(';').forEach((c) => {
-      const name = c.split('=')[0].trim();
-      if (!name.startsWith('_ga')) return;
-      domains.forEach((d) => { document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
-    });
-  };
 
   let box = null, opener = null, hideTimer = 0;
   const build = () => {
@@ -91,7 +58,7 @@
 
   const choose = (choice) => {
     saveChoice(choice);
-    if (choice === 'yes') loadAnalytics(); else stopAnalytics();
+    if (choice === 'yes') window.mangosAnalytics?.grant(); else window.mangosAnalytics?.deny();
     hide();
   };
 
@@ -104,8 +71,7 @@
   });
 
   const stored = readChoice();
-  if (stored === 'yes') { loadAnalytics(); return; }
-  if (stored === 'no') return;
+  if (stored === 'yes' || stored === 'no') return;   // gtm.js already acted on a stored 'yes'
 
   // First visit: wait for the intro loader to clear, then ask
   const ask = () => setTimeout(show, SHOW_DELAY_MS);

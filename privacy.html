@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <script>(function(){var d=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches,s=null;try{s=sessionStorage.getItem("tbd-loaded")}catch(e){}if(!s&&!r)d.classList.add("is-loading")})();</script>
   <link rel="stylesheet" href="assets/css/style.css" />
+<script src="/assets/js/gtm.js"></script>
 </head>
 <body data-page="privacy">
 <div data-part="header"></div>
@@ -19,7 +20,7 @@
   <aside class="legal__aside">
     <h1 class="h2 reveal">Privacy policy.</h1>
     <p class="p13 reveal">What we collect, why we keep it, and how you can ask us to remove it.</p>
-    <span class="tag reveal">Updated Nov 29, 2026</span>
+    <span class="tag reveal">Updated Nov 30, 2026</span>
   </aside>
   <article class="legal__body reveal">
     <h2>1. Who we are</h2>
@@ -30,17 +31,17 @@
     <h3>2.2 Mango chat</h3>
     <p>Messages you type to Mango are sent to Groq, our AI provider, so it can write a reply. Please do not share personal details in the chat. Your chat history stays in your own browser tab (sessionStorage) and is cleared when you close it.</p>
     <h3>2.3 Analytics (only if you accept)</h3>
-    <p>If you accept, Google Analytics records the pages you view, how long you stay, your approximate location from your IP address, your device and browser, and the page that sent you here. If you decline, it is not loaded.</p>
+    <p>If you accept, Google Analytics (run through Google Tag Manager) records the pages you view, how long you stay, your approximate location from your IP address, your device and browser, and the page that sent you here. If you decline, it is not loaded. The demo sites under /demos follow the same choice.</p>
     <h2>3. Why we use it</h2>
     <ul><li>To reply to enquiries and send quotes</li><li>To run the projects we agree on</li><li>To understand which pages help visitors (analytics, only with your consent)</li><li>To keep the site secure and stop abuse (the chat limits requests per IP address)</li></ul>
     <h2>4. Who else handles it</h2>
     <p>We use these providers to run the site:</p>
-    <ul><li>Vercel, for hosting</li><li>Web3Forms, to deliver form messages</li><li>Groq, to write chat replies</li><li>Google, for Analytics (only with your consent)</li><li>Our email provider</li><li>Picsum Photos (some page images) and jsDelivr (a scrolling script), which receive your IP address when the page loads</li></ul>
-    <p>We never sell personal data. We share it with authorities only where the law requires.</p>
+    <ul><li>Vercel, for hosting</li><li>Web3Forms, to deliver form messages</li><li>Groq, to write chat replies</li><li>Google, for Analytics through Google Tag Manager (only with your consent)</li><li>Our email provider</li><li>Picsum Photos (some page images) and jsDelivr (a scrolling script), which receive your IP address when the page loads</li><li>Google Fonts and Google Maps, used on the demo sites only</li></ul>
+    <p>Google may process analytics data outside India. We never sell personal data. We share it with authorities only where the law requires.</p>
     <h2>5. Cookies and storage</h2>
-    <p>We set no cookies unless you accept analytics.</p>
+    <p>We set no cookies unless you accept analytics. The demo sites under /demos load fonts from Google Fonts, and one demo contact page shows an embedded Google Map, which can set Google's own cookies.</p>
     <ul><li>sessionStorage keeps your chat history and remembers that the intro animation has played, until you close the tab</li><li>localStorage remembers your privacy choice</li><li>With your consent, Google Analytics sets _ga cookies that last up to 2 years</li></ul>
-    <p>You can change your choice at any time with <button type="button" data-consent-open>Cookie settings</button>, also found at the bottom of every page.</p>
+    <p>You can change your choice at any time with <button type="button" data-consent-open>Cookie settings</button>, also found at the bottom of every page of the main site. The demo sites have no settings button.</p>
     <h2>6. How long we keep it</h2>
     <ul><li>Enquiries that do not become projects: deleted within 12 months</li><li>Project records: for as long as accounting and contract law require</li><li>Analytics data: up to 14 months</li></ul>
     <h2>7. Your rights</h2>
