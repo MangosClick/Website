@@ -23,3 +23,27 @@ test('form: no personal details go to Google Analytics', () => {
   assert.ok(PUSH, 'generate_lead dataLayer push not found in main.js');
   assert.doesNotMatch(PUSH[0], /data\.(name|email|company|msg)|\b(name|email|company|phone):/);
 });
+
+// Every public page that can load Google Tag Manager must also ask first (privacy notice).
+const ROOT = path.join(__dirname, '..');
+const publicPages = () => {
+  const top = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+  const demos = fs.readdirSync(path.join(ROOT, 'demos')).flatMap((d) =>
+    fs.readdirSync(path.join(ROOT, 'demos', d)).filter((f) => f.endsWith('.html')).map((f) => path.join('demos', d, f)));
+  return [...top, ...demos];
+};
+
+test('notice: every page that loads gtm.js also loads the privacy notice', () => {
+  const missing = publicPages().filter((p) => {
+    const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+    return html.includes('/assets/js/gtm.js') && !/assets\/js\/consent\.js/.test(html);
+  });
+  assert.deepEqual(missing, []);
+});
+
+test('notice: demo pages load the standalone notice styles', () => {
+  const missing = publicPages().filter((p) => p.startsWith('demos'))
+    .filter((p) => !fs.readFileSync(path.join(ROOT, p), 'utf8').includes('/assets/css/consent.css'));
+  assert.deepEqual(missing, []);
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'css', 'consent.css')), 'assets/css/consent.css missing');
+});

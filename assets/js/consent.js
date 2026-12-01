@@ -76,10 +76,12 @@
   const stored = readChoice();
   if (stored === 'yes' || stored === 'no') return;   // gtm.js already acted on a stored 'yes'
 
-  // First visit. Without the intro loader (phones, repeat visits) the notice is part of the first paint:
-  // show it at once. With the loader, wait for it to clear, then ask after a short beat.
-  if (!root.classList.contains('is-loading')) { show(false, true); return; }
+  // First visit. Demo pages (/demos/, styled by assets/css/consent.css) run their own intros: ask after a
+  // short beat. Main site without the intro loader (phones, repeat visits): the notice is part of the first
+  // paint, show it at once. With the loader, wait for it to clear, then ask after a short beat.
   const ask = () => setTimeout(show, SHOW_DELAY_MS);
+  if (location.pathname.startsWith('/demos/')) { ask(); return; }
+  if (!root.classList.contains('is-loading')) { show(false, true); return; }
   // already exiting: tbd:loaded has fired, so do not wait for it
   if (document.querySelector('.loader.is-out')) { ask(); return; }
   let asked = false;
