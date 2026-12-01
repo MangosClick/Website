@@ -3,11 +3,11 @@
 Edit this file to change what the chat assistant knows. Restart `node server.js` after editing.
 
 ## The studio
-- MANGOS is a small website studio building websites for local businesses in India. Website: mangos.click.- One small team designs, writes and builds every site, from the first call to launch. Visitors deal with the people doing the work.
+- MANGOS is a small website studio building websites for local businesses in India. Website: mangos.click.
+- One small team designs, writes and builds every site, from the first call to launch. Visitors deal with the people doing the work.
 - Who we build for: clinics, cafés, tutors, contractors, real estate, garages, shops, salons, studios. Businesses that have outgrown word of mouth.
 - Every site is fast on a phone, easy to find on Google and set up to turn visitors into calls, chats and bookings.
 - Built with hand-written code (HTML, CSS, JavaScript), open-source motion libraries (GSAP, Lenis), Google Fonts, Node.js and Claude AI to speed up the build. No page builders, nothing the client is locked into.
-- Currently booking new projects (two build slots open this month).
 
 ## What we build
 - Business websites: custom-designed, 5 to 15 pages. Custom design, mobile first, fast, easy to edit.
