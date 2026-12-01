@@ -336,6 +336,9 @@
           form.classList.remove('is-sending');
           submit.disabled = false;
         }
+        // GA4 lead (recommended event). GTM only sends it once the visitor has accepted analytics.
+        // Only the chosen options go to Google: never the name, email, company or message.
+        window.dataLayer?.push({ event: 'generate_lead', lead_source: 'contact_form', service_need: data.need || '', start_when: data.when || '' });
         const errBox = $('.form__err', form);
         if (errBox) errBox.hidden = true;
         if (msg) {
