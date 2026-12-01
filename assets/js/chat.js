@@ -18,7 +18,7 @@
   const WA_ICON = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>';
 
   // Bot text: **key facts** become orange tags; emails and phone numbers become links
-  const LINKABLE = /([\w.+-]+@[\w-]+\.[\w.]+)|(\+91[\s-]?\d{5}[\s-]?\d{5})/g;
+  const LINKABLE = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\+91[\s-]?\d{5}[\s-]?\d{5})/g;
   const linkify = (parent, text) => {
     let last = 0;
     for (const m of text.matchAll(LINKABLE)) {
@@ -64,7 +64,7 @@
   </form>
   <p class="mchat__note mono mono--9">AI assistant (Groq) · can make mistakes · no private details please · <a href="/contact">talk to a person</a></p>
 </section>
-<div class="mchat__tip" aria-live="polite">
+<div class="mchat__tip">
   <button class="mchat__tip-text" type="button"></button>
   <button class="mchat__tip-x" type="button" aria-label="Hide tips"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
 </div>
@@ -78,6 +78,13 @@
   const panel = $('.mchat__panel'), fab = $('.mchat__fab'), log = $('.mchat__log');
   const chips = $('.mchat__chips'), form = $('.mchat__form'), input = $('.mchat__input');
   let busy = false;
+  // Pending auto-navigation (one timer at a time); cancelled when the visitor acts, restoring the chip label
+  let navTimer = 0, navChip = null, navLabel = '';
+  const cancelNav = () => {
+    clearTimeout(navTimer);
+    if (navChip) navChip.textContent = navLabel;
+    navChip = null;
+  };
 
   // Clean page path: '/', '/websites', ... (also when a .html URL was opened)
   const herePage = () => location.pathname.replace(/(index)?(\.html)?$/, '') || '/';
@@ -153,6 +160,7 @@
     panel.setAttribute('aria-hidden', String(!open));
     fab.setAttribute('aria-expanded', String(open));
     fab.setAttribute('aria-label', open ? 'Close chat' : 'Chat with MANGOS');
+    if (!open) cancelNav();
     if (open && !phone.matches) setTimeout(() => input.focus({ preventScroll: true }), 250);
     if (open) hideTip();
   };
@@ -195,6 +203,7 @@
   async function send(text) {
     text = text.trim().slice(0, 500);
     if (!text || busy) return;
+    cancelNav();
     busy = true;
     chips.hidden = true;
     input.value = '';
@@ -231,10 +240,13 @@
     if (data.link) {
       const chip = log.lastElementChild.querySelector('.mchat__link--go .mono');
       const wait = phone.matches ? Math.min(4000, 1500 + data.reply.length * 20) : 1500;
-      setTimeout(() => {
-        if (input.value.trim()) return;
-        if (chip) chip.textContent = 'Taking you there…';
-        setTimeout(() => goTo(data.link.href), 600);
+      navTimer = setTimeout(() => {
+        if (busy || input.value.trim()) return;
+        if (chip) { navChip = chip; navLabel = chip.textContent; chip.textContent = 'Taking you there…'; }
+        navTimer = setTimeout(() => {
+          if (busy || input.value.trim()) return;
+          goTo(data.link.href);
+        }, 600);
       }, wait);
     }
   }
@@ -242,6 +254,7 @@
   fab.addEventListener('click', () => setOpen(!state.open));
   $('.mchat__close').addEventListener('click', () => setOpen(false));
   form.addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+  input.addEventListener('input', cancelNav);
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { setOpen(false); fab.focus(); } });
 
   render();
