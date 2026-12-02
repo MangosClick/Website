@@ -7,6 +7,7 @@ const zlib = require('zlib');
 // GROQ_API_KEY for the chat bubble can live in a .env file next to this one
 try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { /* no .env: chat runs offline */ }
 const chat = require('./api/chat');
+const whatsapp = require('./api/whatsapp');
 
 const PORT = process.env.PORT || 4173;
 const ROOT = __dirname;
@@ -57,6 +58,7 @@ http.createServer((req, res) => {
   let urlPath;
   try { urlPath = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
   if (urlPath === '/api/chat') return chat(req, res);
+  if (urlPath === '/api/whatsapp') return whatsapp(req, res); // webhook: any method, before the GET/HEAD-only check
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
 
   // Clean URLs, same as vercel.json: /about serves about.html, /about.html redirects to /about
