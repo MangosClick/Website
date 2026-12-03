@@ -1,4 +1,4 @@
-// Tests for the WhatsApp Cloud API webhook (WhatsApp_Automation/webhook/), served at /api/whatsapp via the stub api/whatsapp.js.
+// Tests for the WhatsApp Cloud API webhook (whatsapp/), served at /api/whatsapp via the stub api/whatsapp.js.
 // Run with `npm test`. No network: requests are mock Readable streams, nothing is sent to Meta.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -6,8 +6,8 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 const { Readable, PassThrough } = require('node:stream');
 
-const ROOT = path.join(__dirname, '..', '..');
-const WEBHOOK = path.join(__dirname, '..', 'webhook');
+const ROOT = path.join(__dirname, '..');
+const WEBHOOK = path.join(ROOT, 'whatsapp');
 const handler = require(path.join(WEBHOOK, 'handler.js'));
 const handleModule = require(path.join(WEBHOOK, 'handle.js'));
 const { parsePayload } = require(path.join(WEBHOOK, 'parse.js'));
@@ -19,7 +19,7 @@ const VERIFY = 'test-verify-token';
 const MESSAGE_TEXT = 'Hello, my secret question about pricing';
 const PHONE = '919876543210';
 
-// ---- Fixtures (shape from WhatsApp_Automation/research/03-webhooks.md) ----
+// ---- Fixtures (shape from ../Systems/WhatsApp_Automation/research/03-webhooks.md, outside this repo) ----
 
 const wrap = (changes, entryId = 'WABA_ID') => ({ id: entryId, changes });
 const payload = (entries) => ({ object: 'whatsapp_business_account', entry: entries });

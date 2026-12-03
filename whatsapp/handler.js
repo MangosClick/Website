@@ -1,7 +1,7 @@
 // WhatsApp Cloud API webhook, served at /api/whatsapp (api/whatsapp.js re-exports this file).
 //   GET  = Meta's verification handshake (hub.* query parameters)
 //   POST = event notifications, authenticated by the X-Hub-Signature-256 HMAC over the raw body
-// Env vars are read per request. Helpers sit next to this file in WhatsApp_Automation/webhook/.
+// Env vars are read per request. Helpers sit next to this file in whatsapp/.
 const { checkHandshake, hasSignatureFormat, isValidSignature } = require('./verify');
 const { readRawBody, BodyTooLargeError, ReadTimeoutError } = require('./body');
 const { parsePayload } = require('./parse');
