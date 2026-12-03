@@ -361,6 +361,13 @@ a.tag:hover, .tag.is-on { background: var(--white); color: var(--bg); }
 .field ::placeholder { color: rgba(255,255,255,.3); }
 .field__chev { position: absolute; right: 2px; bottom: 22px; width: 14px; height: 14px; pointer-events: none; }
 .field.invalid { border-color: #ff6b6b; }
+/* Browser autofill: keep the field's own transparent look and white text (not Chrome's light-blue fill) */
+.field input:-webkit-autofill, .field input:-webkit-autofill:hover, .field input:-webkit-autofill:focus,
+.field textarea:-webkit-autofill, .field select:-webkit-autofill {
+  -webkit-text-fill-color: var(--white); caret-color: var(--white);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+.field input:autofill, .field textarea:autofill, .field select:autofill { filter: none; }
 .form__foot { display: flex; align-items: center; gap: 30px; margin-top: 50px; }
 /* Custom dropdown (replaces the native select popup) */
 .dd__native { display: none; }
@@ -621,6 +628,7 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .field input:-webkit-autofill, .field textarea:-webkit-autofill { transition-duration: 600000s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
