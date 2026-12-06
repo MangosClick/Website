@@ -38,7 +38,7 @@
   <span class="mono mono--9">Website and Automation studio</span>
   <nav class="nav__links">
     <a href="/"${cur('home')}><span>Home</span><span>Home</span></a>
-    <a href="/websites"${cur('websites')}><span>Websites</span><span>Websites</span></a>
+    <a href="/websites"${cur('websites')}><span>Demo websites</span><span>Demo websites</span></a>
     <a href="/automation" data-soon${cur('automation')}><span>Automation</span><span>Automation</span></a>
     <a href="/about"${cur('about')}><span>About</span><span>About</span></a>
   </nav>
@@ -52,7 +52,7 @@
     <div>
       <nav class="menu__links">
         <a href="/"><span>home</span><span>home</span></a>
-        <a href="/websites"><span>websites</span><span>websites</span></a>
+        <a href="/websites"><span>demo websites</span><span>demo websites</span></a>
         <a href="/automation" data-soon><span>automation</span><span>automation</span></a>
         <a href="/about"><span>about</span><span>about</span></a>
         <a href="/contact"><span>contact</span><span>contact</span></a>
@@ -176,7 +176,7 @@
     <a class="footer__mail" href="mailto:${MAIL}">${MAIL}</a>
     <a class="mono mono--11" href="${TEL}">${PHONE}</a>
     ${igLink('mono mono--11')}
-    <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Websites</a><a class="tag" href="/automation">Automation · Soon</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
+    <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Demo websites</a><a class="tag" href="/automation">Automation · Soon</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
     <p class="p11 footer__copy">© 2026 MANGOS.<br/>All rights reserved.</p>
     <div class="footer__links p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><button type="button" data-consent-open>Cookie settings</button></div>
   </div>

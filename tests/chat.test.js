@@ -67,7 +67,7 @@ test('fallback: "Do you accept credit cards?" does not get the edit answer', asy
 
 test('fallback: "I work in a network company" does not get the demo answer', async () => {
   const body = await ask('I work in a network company');
-  assert.doesNotMatch(body.reply, /four live demo sites/);
+  assert.doesNotMatch(body.reply, /four live demo websites/);
   assert.match(body.reply, /^Great question!/);
 });
 
@@ -101,7 +101,7 @@ test('fallback: "Can I edit it myself?" gets the edit/provide answer', async () 
 
 test('fallback: "show me your work" gets the demos', async () => {
   const body = await ask('show me your work');
-  assert.match(body.reply, /four live demo sites/);
+  assert.match(body.reply, /four live demo websites/);
   assert.equal(body.link.href, '/websites');
 });
 

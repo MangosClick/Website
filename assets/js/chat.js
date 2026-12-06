@@ -2,12 +2,12 @@
 // conversation carries over when the bot takes the visitor to another page.
 (() => {
   const KEY = 'mangos-chat';
-  const GREETING = "Hey there! 👋 I'm Mango, the MANGOS helper. Thinking about a website for your business? Ask me anything: what we build, how long it takes, or I can show you our demo sites.";
-  const SUGGESTIONS = ['Show me your demo sites 👀', 'How long does a website take?', 'Will I own my site?', "I'd like a call back"];
+  const GREETING = "Hey there! 👋 I'm Mango, the MANGOS helper. Thinking about a website for your business? Ask me anything: what we build, how long it takes, or I can show you our demo websites.";
+  const SUGGESTIONS = ['Show me your demo websites 👀', 'How long does a website take?', 'Will I own my site?', "I'd like a call back"];
   const phone = matchMedia('(max-width: 560px)');
   // Idle nudges beside the bubble, picked by page
   const TIPS = {
-    home: ['Need any help? 👋', 'Want to see our demo sites?', 'Curious how long a website takes?', 'Got a business? Ask me how a site could help 🥭'],
+    home: ['Need any help? 👋', 'Want to see our demo websites?', 'Curious how long a website takes?', 'Got a business? Ask me how a site could help 🥭'],
     websites: ['Like one of these? Ask me about it 🙂', 'Want a site like this for your business?', 'Need help picking a demo to try?'],
     automation: ['Curious what we could automate for you?', 'Want to be first in line? Ask me 👋'],
     about: ['Any questions about us? Just ask 🙂', 'Want to know how we work?'],

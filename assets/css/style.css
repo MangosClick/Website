@@ -555,6 +555,12 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .contact-info, .signup-quote { margin-top: 60px; }
 }
 
+/* Small tablet: hide the studio tagline so the nav fits on one line */
+@media (min-width: 810px) and (max-width: 999px) {
+  .nav > .sep, .nav > .mono { display: none; }
+  .nav__links a { white-space: nowrap; }
+}
+
 /* ---------- Phone (<810) ---------- */
 @media (max-width: 809px) {
   :root { --pad: 16px; }

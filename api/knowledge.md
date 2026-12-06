@@ -39,7 +39,7 @@ Edit this file to change what the chat assistant knows. Restart `node server.js`
 - Will my site show up on Google? Every site ships with the basics done right: fast pages, clean headings, page titles and a Google Business Profile. Ranking takes time.
 - We reply to every enquiry within one working day.
 
-## Demo sites (our own demo builds, not real client businesses)
+## Demo websites (our own demo builds, not real client businesses)
 - Halden: automotive, a specialist car workshop. 6 pages, bold scroll motion. HTML, CSS, JavaScript, GSAP, Lenis.
 - Halcyon: real estate, a property agent selling homes abroad. 7 pages, calm premium feel, cinematic motion.
 - Lumen 8: dental clinic for nervous patients. 4 pages, soft motion, booking by WhatsApp or online. No frameworks.
