@@ -8,6 +8,16 @@ const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const demoExists = (slug) => fs.existsSync(path.join(ROOT, 'demos', slug, 'index.html'));
 
+// Each demo is hosted as its own Vercel project; the site links there, not to /demos/.
+const LIVE_DEMOS = {
+  halden: 'https://demohalden.vercel.app/',
+  hushwell: 'https://demohushwell.vercel.app/',
+  velmora: 'https://demovelmor.vercel.app/',
+};
+const LIVE_URLS = Object.values(LIVE_DEMOS);
+// Home: one card per demo. Websites page: the big image plus the "Open … demo" button.
+const LINKS_PER_DEMO = { 'index.html': 1, 'websites.html': 2 };
+
 const OLD_DEMOS = {
   lumen: '/demos/hushwell/:path*',
   halcyon: '/demos/velmora/:path*',
@@ -15,10 +25,20 @@ const OLD_DEMOS = {
 };
 
 for (const page of ['index.html', 'websites.html']) {
-  test(`${page}: every demo it links to exists`, () => {
-    const slugs = [...read(page).matchAll(/href="demos\/([\w-]+)\/"/g)].map((m) => m[1]);
-    assert.ok(slugs.length >= 3, `expected at least 3 demo links in ${page}`);
-    for (const slug of slugs) assert.ok(demoExists(slug), `${page} links to missing demo "${slug}"`);
+  test(`${page}: links every demo to its live Vercel site, in a new tab`, () => {
+    const html = read(page);
+    for (const url of LIVE_URLS) {
+      const links = [...html.matchAll(new RegExp(`<a [^>]*href="${url.replace(/[.\/]/g, '\\$&')}"[^>]*>`, 'g'))];
+      assert.equal(links.length, LINKS_PER_DEMO[page], `${page}: wrong number of links to ${url}`);
+      for (const [tag] of links) {
+        assert.match(tag, /target="_blank"/, `${url} link should open in a new tab`);
+        assert.match(tag, /rel="noopener"/, `${url} link needs rel="noopener"`);
+      }
+    }
+  });
+
+  test(`${page}: no demo link points at the local /demos/ copies`, () => {
+    assert.doesNotMatch(read(page), /href="\/?demos\//);
   });
 
   test(`${page}: no link to a renamed or retired demo`, () => {
@@ -28,9 +48,9 @@ for (const page of ['index.html', 'websites.html']) {
 
 test('websites.html: each big demo image links to its own demo', () => {
   const html = read('websites.html');
-  const sections = [...html.matchAll(/<section class="feature" id="([\w-]+)">\s*<a class="feature__img[^"]*" href="demos\/([\w-]+)\/"/g)];
+  const sections = [...html.matchAll(/<section class="feature" id="([\w-]+)">\s*<a class="feature__img[^"]*" href="([^"]+)"/g)];
   assert.equal(sections.length, 3, 'expected 3 demo sections whose image is a link');
-  for (const [, id, slug] of sections) assert.equal(slug, id, `image in #${id} links to demos/${slug}/`);
+  for (const [, id, href] of sections) assert.equal(href, LIVE_DEMOS[id], `image in #${id} links to ${href}`);
 });
 
 test('vercel.json redirects old demo links to pages that exist', () => {
