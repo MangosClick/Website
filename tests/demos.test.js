@@ -63,3 +63,15 @@ test('vercel.json redirects old demo links to pages that exist', () => {
     if (target) assert.ok(demoExists(target[1]), `redirect target demos/${target[1]} is missing`);
   }
 });
+
+// Vercel's "/x/:path*" does not match "/x/" (slash, nothing after), the form people share most,
+// so each old demo needs its own trailing-slash rule, listed before the :path* rule.
+test('vercel.json redirects the bare trailing-slash form of old demo links', () => {
+  const redirects = JSON.parse(read('vercel.json')).redirects || [];
+  for (const [old, destination] of Object.entries(OLD_DEMOS)) {
+    const i = redirects.findIndex((r) => r.source === `/demos/${old}/`);
+    assert.ok(i >= 0, `no redirect for the exact path /demos/${old}/`);
+    assert.equal(redirects[i].destination, destination.replace(':path*', ''));
+    assert.ok(i < redirects.findIndex((r) => r.source === `/demos/${old}/:path*`), `/demos/${old}/ rule must come first`);
+  }
+});

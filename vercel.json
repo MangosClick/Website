@@ -11,6 +11,21 @@
       "permanent": true
     },
     {
+      "source": "/demos/lumen/",
+      "destination": "/demos/hushwell/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/halcyon/",
+      "destination": "/demos/velmora/",
+      "permanent": true
+    },
+    {
+      "source": "/demos/palmview/",
+      "destination": "/websites",
+      "permanent": true
+    },
+    {
       "source": "/demos/lumen/:path*",
       "destination": "/demos/hushwell/:path*",
       "permanent": true
