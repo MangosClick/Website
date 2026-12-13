@@ -41,10 +41,9 @@ Edit this file to change what the chat assistant knows. Restart `node server.js`
 
 ## Demo websites (our own demo builds, not real client businesses)
 - Halden: automotive, a specialist car workshop. 6 pages, bold scroll motion. HTML, CSS, JavaScript, GSAP, Lenis.
-- Halcyon: real estate, a property agent selling homes abroad. 7 pages, calm premium feel, cinematic motion.
-- Lumen 8: dental clinic for nervous patients. 4 pages, soft motion, booking by WhatsApp or online. No frameworks.
-- Palmview: beachside dental clinic. 5 pages, doctor profile, map, booking from the home page.
-- All four can be opened live from the Websites page.
+- Velmora: real estate, a property agent selling homes abroad. 7 pages, calm premium feel, cinematic motion.
+- Hushwell: dental clinic for nervous patients. 4 pages, soft motion, booking by WhatsApp or online. No frameworks.
+- All three can be opened live from the Websites page.
 
 ## Contact
 - Contact page: a form for name, email, what you need and when you want to start. We call back within one working day.

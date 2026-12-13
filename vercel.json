@@ -9,6 +9,21 @@
       "source": "/:page(websites|automation|about|contact|privacy|terms).html",
       "destination": "/:page",
       "permanent": true
+    },
+    {
+      "source": "/demos/lumen/:path*",
+      "destination": "/demos/hushwell/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/demos/halcyon/:path*",
+      "destination": "/demos/velmora/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/demos/palmview/:path*",
+      "destination": "/websites",
+      "permanent": true
     }
   ],
   "rewrites": [

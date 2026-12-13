@@ -50,13 +50,13 @@ test('fallback: "shop owner in a small town" does not get the ownership answer',
 
 test('fallback: "I teach students maths" does not get the dental-clinic answer', async () => {
   const body = await ask('I teach students maths');
-  assert.doesNotMatch(body.reply, /Lumen 8/);
+  assert.doesNotMatch(body.reply, /Hushwell/);
   assert.match(body.reply, /^Great question!/);
 });
 
-test('fallback: "What\'s on your home page?" does not get the Halcyon answer', async () => {
+test('fallback: "What\'s on your home page?" does not get the Velmora answer', async () => {
   const body = await ask("What's on your home page?");
-  assert.doesNotMatch(body.reply, /Halcyon/);
+  assert.doesNotMatch(body.reply, /Velmora/);
 });
 
 test('fallback: "Do you accept credit cards?" does not get the edit answer', async () => {
@@ -67,7 +67,7 @@ test('fallback: "Do you accept credit cards?" does not get the edit answer', asy
 
 test('fallback: "I work in a network company" does not get the demo answer', async () => {
   const body = await ask('I work in a network company');
-  assert.doesNotMatch(body.reply, /four live demo websites/);
+  assert.doesNotMatch(body.reply, /three live demo websites/);
   assert.match(body.reply, /^Great question!/);
 });
 
@@ -80,16 +80,16 @@ test('fallback: "Will I own my site?" gets the ownership answer', async () => {
 for (const text of ["I'm a dentist", 'dental clinic']) {
   test(`fallback: "${text}" gets the clinic demos`, async () => {
     const body = await ask(text);
-    assert.match(body.reply, /Lumen 8/);
-    assert.equal(body.link.href, '/websites#lumen');
+    assert.match(body.reply, /Hushwell/);
+    assert.equal(body.link.href, '/websites#hushwell');
   });
 }
 
 for (const text of ['homes for sale website', 'real estate']) {
-  test(`fallback: "${text}" gets Halcyon`, async () => {
+  test(`fallback: "${text}" gets Velmora`, async () => {
     const body = await ask(text);
-    assert.match(body.reply, /Halcyon/);
-    assert.equal(body.link.href, '/websites#halcyon');
+    assert.match(body.reply, /Velmora/);
+    assert.equal(body.link.href, '/websites#velmora');
   });
 }
 
@@ -101,9 +101,17 @@ test('fallback: "Can I edit it myself?" gets the edit/provide answer', async () 
 
 test('fallback: "show me your work" gets the demos', async () => {
   const body = await ask('show me your work');
-  assert.match(body.reply, /four live demo websites/);
+  assert.match(body.reply, /three live demo websites/);
   assert.equal(body.link.href, '/websites');
 });
+
+// Retired or renamed demos must not come back in any offline answer
+for (const text of ['show me your work', 'dental clinic', 'real estate', 'palmview', 'lumen', 'halcyon']) {
+  test(`fallback: "${text}" never names a retired demo`, async () => {
+    const body = await ask(text);
+    assert.doesNotMatch(body.reply, /Palmview|Lumen|Halcyon/i);
+  });
+}
 
 test('fallback: "how much?" gets the price answer', async () => {
   const body = await ask('how much?');
@@ -142,10 +150,9 @@ for (const [text, re, href] of WORD_CASES) {
 // Offline answers may only state facts from api/knowledge.md, and stay positive
 const NEGATIVE = /can't|can not|cannot|don't|sorry|unfortunately/i;
 
-test('fallback: clinic answer matches how each demo takes bookings', async () => {
+test('fallback: clinic answer matches how the clinic demo takes bookings', async () => {
   const body = await ask('dental clinic');
-  assert.match(body.reply, /Lumen 8\*{0,2}[^.]*WhatsApp or online/);
-  assert.match(body.reply, /Palmview\*{0,2}[^.]*home page/);
+  assert.match(body.reply, /Hushwell\*{0,2}[^.]*WhatsApp or online/);
   assert.doesNotMatch(body.reply, /online or on WhatsApp/);
   assert.match(body.reply, /\*\*/);
   assert.doesNotMatch(body.reply, NEGATIVE);

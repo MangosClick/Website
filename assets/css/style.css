@@ -259,6 +259,7 @@ a.tag:hover, .tag.is-on { background: var(--white); color: var(--bg); }
 .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; margin: 0 var(--pad); background: var(--surface); border-radius: 31px; }
 .case { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: var(--bg); border: 1px solid var(--line-soft); }
 .case[hidden] { display: none; }
+.cases > .case:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; } /* odd card count: last card fills the row */
 .case__img { position: absolute; inset: 0; transition: transform 1.2s var(--ease-out), filter .6s; filter: brightness(.72); }
 .case:hover .case__img { transform: scale(1.04); filter: brightness(.85); }
 .case::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); z-index: 1; }
@@ -299,6 +300,9 @@ a.tag:hover, .tag.is-on { background: var(--white); color: var(--bg); }
 .feature__brand { position: absolute; z-index: 2; top: 30px; left: 30px; display: flex; flex-direction: column; gap: 12px; }
 .feature__grid { position: absolute; z-index: 2; left: 30px; bottom: 30px; width: 200px; height: 360px; background-image: radial-gradient(rgba(255,255,255,.3) 1px, transparent 1.2px); background-size: 20px 20px; }
 .feature__barcode { position: absolute; z-index: 2; right: 30px; bottom: 30px; }
+a.feature__img { display: block; color: inherit; cursor: pointer; transition: filter .4s ease, opacity .9s var(--ease-out), transform .9s var(--ease-out); } /* keeps the .reveal fade-in */
+a.feature__img:hover { filter: brightness(1.12); }
+a.feature__img:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
 .bento { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; }
 .bento__card { background: var(--bg); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
 .bento__card--alt { background: var(--surface); }
@@ -595,6 +599,7 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .studio__about { margin-top: 60px; }
   .work, .services, .process, .faq { padding-top: 100px; }
   .cases { grid-template-columns: 1fr; }
+  .cases > .case:last-child:nth-child(odd) { aspect-ratio: 1 / 1; }
   .case__name { font-size: 26px; left: 20px; }
   .case__meta { left: 20px; bottom: 20px; }
   .case__tags { display: none; }

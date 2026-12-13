@@ -8,7 +8,7 @@
   --c-accent: #ffc247; --c-bg: #050505; --c-white: #ffffff; --c-muted: rgba(255, 255, 255, .6);
   --c-ease: cubic-bezier(.44, 0, .56, 1); --c-ease-out: cubic-bezier(.16, 1, .3, 1);
   --c-sans: "Geist", ui-sans-serif, system-ui, sans-serif; --c-mono: "Geist Mono", ui-monospace, monospace;
-  /* Above every demo layer (Halden page cover 95, Palmview modal 100) */
+  /* Above every demo layer (Halden page cover 95; kept above 100 for safety) */
   position: fixed; z-index: 1000; left: calc(20px + env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom));
   box-sizing: border-box; width: min(400px, calc(100vw - 40px)); margin: 0; padding: 20px; border-radius: 20px;
   background: rgba(16, 16, 16, .85); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 24px 48px rgba(0, 0, 0, .45);
