@@ -526,7 +526,8 @@ a.feature__img:focus-visible { outline: 2px solid var(--accent); outline-offset:
 /* Automation page: the coming-soon card sits left of the clinic heading */
 .auto-services { padding-top: calc(var(--nav-h) + 100px); }
 .auto-services .services__head { align-items: start; }
-.auto-soon { background: var(--surface); }
+.auto-soon { background: var(--surface); justify-self: center; }
+.auto-scroll { margin-top: 40px; }
 .nf__scroll .circ { animation: nfBob 1.8s var(--ease) infinite; }
 .nf__scroll .circ svg { transform: rotate(90deg); }
 @keyframes nfBob { 50% { transform: translateY(4px); } }
