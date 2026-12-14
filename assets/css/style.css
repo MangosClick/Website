@@ -452,12 +452,6 @@ a.feature__img:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .about-mini { display: grid; grid-template-columns: repeat(4, 1fr); margin: 120px var(--pad) 0; }
 .about-mini > div { border-top: 1px solid var(--line-soft); padding: 26px 20px 0 0; }
 .about-mini .h24 { margin-bottom: 10px; }
-/* Clinic automation set (Automation page) */
-.auto-set { padding-top: 150px; }
-.auto-set__head { margin: 40px var(--pad) 0; }
-.auto-set__head .h28 { max-width: 760px; }
-.auto-set .auto-set__grid { margin-top: 70px; row-gap: 50px; }
-.auto-set__grid .p13 { max-width: 280px; }
 .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: var(--surface); border-radius: 21px; }
 .pillars div { height: 236px; border-radius: 20px; background: var(--bg); border: 1px solid var(--line-soft); display: grid; place-items: center; font-size: 16px; letter-spacing: -.01em; transition: background .3s; }
 .pillars div:hover { background: var(--surface); }
@@ -528,6 +522,14 @@ a.feature__img:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .nf__num { font-size: 90px; line-height: 1; letter-spacing: -.04em; margin-top: 16px; }
 .nf__card .vline { margin: 24px auto; }
 .nf__card .p13 { max-width: 230px; margin: 0 auto 30px; }
+.nf__scroll { margin-top: 22px; }
+/* Automation page: the coming-soon card sits left of the clinic heading */
+.auto-services { padding-top: calc(var(--nav-h) + 100px); }
+.auto-services .services__head { align-items: start; }
+.auto-soon { background: var(--surface); }
+.nf__scroll .circ { animation: nfBob 1.8s var(--ease) infinite; }
+.nf__scroll .circ svg { transform: rotate(90deg); }
+@keyframes nfBob { 50% { transform: translateY(4px); } }
 
 /* ---------- Loading screen ---------- */
 /* Cover from the first paint until the loader mounts; auto-hides if JS never runs */
@@ -632,8 +634,6 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .footer__body { padding: 30px 20px; }
   .footer__mail { font-size: 26px; }
   .about-mini { grid-template-columns: 1fr 1fr; row-gap: 30px; }
-  .auto-set { padding-top: 100px; }
-  .auto-set .auto-set__grid { margin-top: 50px; row-gap: 36px; }
   .pillars { grid-template-columns: 1fr 1fr; }
   .pillars div { height: 140px; }
   .record__row { grid-template-columns: 1fr auto; height: auto; padding: 14px 0; }
@@ -643,6 +643,7 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .legal__aside { position: static; margin-bottom: 60px; }
   .about-hero, .cs-hero, .legal, .split-hero { padding-top: calc(var(--nav-h) + 80px); }
   .nf__card { width: calc(100% - 32px); }
+  .auto-soon { width: 100%; margin-bottom: 50px; }
 }
 
 @media (max-width: 809px) {
