@@ -19,6 +19,7 @@ Edit this file to change what the chat assistant knows. Restart `node server.js`
 
 ## Automation (coming soon)
 - Custom automation and agentic builds are coming soon: enquiries that answer themselves, AI assistants, workflows that run on their own. Not available yet. Visitors can register interest through the contact page.
+- First up is a clinic automation set (coming soon), for any clinic: dental, skin, hair, eye, physio and more. It covers: every enquiry in one place (ads, WhatsApp, website, missed calls), WhatsApp replies within a minute day and night (anything medical goes to the clinic's team), a daily WhatsApp call list for the front desk, appointment reminders to cut no-shows, follow-ups after consultations, recall reminders, and a weekly report of which ads and channels brought paying patients. It works with the clinic's current software and WhatsApp number. It helps the front desk, it doesn't replace them. No prices published; interested clinics should request a call back.
 
 ## Process
 1. Talk it through: a short call about the business, its customers and what the site must do.
