@@ -9,6 +9,13 @@ Edit this file to change what the chat assistant knows. Restart `node server.js`
 - Every site is fast on a phone, easy to find on Google and set up to turn visitors into calls, chats and bookings.
 - Built with hand-written code (HTML, CSS, JavaScript), open-source motion libraries (GSAP, Lenis), Google Fonts, Node.js and Claude AI to speed up the build. No page builders, nothing the client is locked into.
 
+## Founder
+- MANGOS was founded by Awin, who has a B.Tech in Automation and Robotics.
+- Awin builds websites, agentic AI, LLM-powered workflows and full-stack apps, with experience across HR-tech, hospitality and manufacturing.
+- Awin's view: automation should free people up, not replace them. It takes repetitive work off their plate, so they get more time for the tasks that actually need them.
+- Outside work, Awin is training for a 42k marathon and an IRONMAN, dances on stage and sketches portraits.
+- More on the About page, in the founder's note.
+
 ## What we build
 - Business websites: custom-designed, 5 to 15 pages. Custom design, mobile first, fast, easy to edit.
 - Starter sites: 1 to 5 pages for shops, tutors and single-service businesses going online for the first time. Contact form, maps, WhatsApp chat. Live in about two weeks.

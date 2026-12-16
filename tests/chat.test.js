@@ -127,7 +127,7 @@ test('fallback: "hi" gets the greeting', async () => {
 
 // Other words that used to match inside longer words
 const WORD_CASES = [
-  ['Who is the founder of MANGOS?', /small, friendly studio/, '/about'],
+  ['Who is the founder of MANGOS?', /B\.Tech in Automation and Robotics/, '/about'],
   ['We have a whole site already', /^Great question!/, null],
   ['Both of us run a bakery', /^Great question!/, null],
   ['I want to update my database', /^Great question!/, null],
@@ -284,6 +284,67 @@ for (const [text, re] of VARIANT_CASES) {
     assert.match((await ask(text)).reply, re);
   });
 }
+
+// Clinic automation questions go to the Automation page, not the Hushwell website demo
+const CLINIC_AUTOMATION_CASES = [
+  'Do you do automation for clinics?',
+  'Can you send appointment reminders for my dental clinic?',
+  'I need no-show reminders for my clinic',
+  'patient follow-ups after consultation',
+  'I run a clinic. Do you do automation?',
+  'follow up with my patients',
+];
+for (const text of CLINIC_AUTOMATION_CASES) {
+  test(`fallback: "${text}" gets the clinic automation answer`, async () => {
+    const body = await ask(text);
+    assert.match(body.reply, /clinic automation is coming soon/i);
+    assert.equal(body.link && body.link.href, '/automation');
+    assert.doesNotMatch(body.reply, NEGATIVE);
+  });
+}
+
+const CLINIC_WEBSITE_CASES = [
+  'I run a dental clinic, do you build websites?',
+  'I run a dental clinic and want a website with automatic booking',
+  'Do you automate dental websites?',
+];
+for (const text of CLINIC_WEBSITE_CASES) {
+  test(`fallback: "${text}" still gets the Hushwell demo`, async () => {
+    const body = await ask(text);
+    assert.match(body.reply, /Hushwell/);
+    assert.equal(body.link.href, '/websites#hushwell');
+  });
+}
+
+test('fallback: the general automation answer mentions the clinic set', async () => {
+  const body = await ask('what automation is coming?');
+  assert.match(body.reply, /clinics/);
+  assert.equal(body.link.href, '/automation');
+});
+
+// Founder questions get Awin's background, never the generic studio answer
+const FOUNDER_CASES = ['Who is the founder?', 'Tell me about Awin', 'who started mangos', 'Who owns MANGOS?', 'Who is the owner of MANGOS?'];
+for (const text of FOUNDER_CASES) {
+  test(`fallback: "${text}" gets the founder answer`, async () => {
+    const body = await ask(text);
+    assert.match(body.reply, /Awin/);
+    assert.match(body.reply, /B\.Tech in Automation and Robotics/);
+    assert.equal(body.link && body.link.href, '/about');
+    assert.doesNotMatch(body.reply, NEGATIVE);
+  });
+}
+
+for (const text of ['I am a shop owner', "I'm the owner of a cafe"]) {
+  test(`fallback: "${text}" does not get the founder answer`, async () => {
+    assert.doesNotMatch((await ask(text)).reply, /B\.Tech/);
+  });
+}
+
+test('knowledge: founder facts are in api/knowledge.md', () => {
+  const facts = require('node:fs').readFileSync(path.join(__dirname, '..', 'api', 'knowledge.md'), 'utf8');
+  assert.match(facts, /## Founder/);
+  assert.match(facts, /B\.Tech in Automation and Robotics/);
+});
 
 // Daily cap counts Groq calls, not visitor requests (a retry is a second call)
 test('cap: the daily cap counts each Groq call, so retries use it up faster', async (t) => {
