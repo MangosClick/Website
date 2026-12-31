@@ -35,11 +35,10 @@
   <span class="nav__progress" id="progress"></span>
   <a href="/" aria-label="MANGOS home">${brand()}</a>
   <span class="sep"></span>
-  <span class="mono mono--9">Website and Automation studio</span>
+  <span class="mono mono--9">Website studio</span>
   <nav class="nav__links">
     <a href="/"${cur('home')}><span>Home</span><span>Home</span></a>
     <a href="/websites"${cur('websites')}><span>Demo websites</span><span>Demo websites</span></a>
-    <a href="/automation" data-soon${cur('automation')}><span>Automation</span><span>Automation</span></a>
     <a href="/about"${cur('about')}><span>About</span><span>About</span></a>
   </nav>
   <a href="/contact" class="nav__pill"${cur('contact')}>Get a call back</a>
@@ -53,7 +52,6 @@
       <nav class="menu__links">
         <a href="/"><span>home</span><span>home</span></a>
         <a href="/websites"><span>demo websites</span><span>demo websites</span></a>
-        <a href="/automation" data-soon><span>automation</span><span>automation</span></a>
         <a href="/about"><span>about</span><span>about</span></a>
         <a href="/contact"><span>contact</span><span>contact</span></a>
       </nav>
@@ -151,7 +149,7 @@
         <label class="field"><span class="field__l">${px}<span class="mono mono--w">Name</span></span><input name="name" placeholder="Priya Sharma" maxlength="80" required /></label>
         <label class="field"><span class="field__l">${px}<span class="mono mono--w">Email</span></span><input name="email" type="email" placeholder="you@business.com" maxlength="120" required /></label>
         <label class="field"><span class="field__l">${px}<span class="mono mono--w">Company name</span></span><input name="company" placeholder="Sharma Dental Clinic" autocomplete="organization" maxlength="120" /></label>
-        <label class="field"><span class="field__l">${px}<span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option value="automation" data-ok="your custom automation build">Custom automation builds</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
+        <label class="field"><span class="field__l">${px}<span class="mono mono--w">What do you need?</span></span><select name="need"><option data-ok="your new website">A new website</option><option data-ok="the redesign of your current site">A redesign of my current site</option><option data-ok="your landing page">A landing page</option><option data-ok="what you need">Not sure yet</option></select><svg class="field__chev"><use href="#chev"/></svg></label>
         <label class="field field--full"><span class="field__l">${px}<span class="mono mono--w">Anything else</span></span><textarea name="msg" rows="3" maxlength="2000" placeholder="Your business, your current site if you have one, anything that helps."></textarea></label>
       </div>
       <div class="form__foot"><button class="btn" type="submit"><span class="btn__label"><span>Send request</span><span>Send request</span></span><span class="btn__sq">${px}</span></button><p class="p11">By sending this you accept our<br/><a class="mono--w" href="/terms">Terms</a> and <a class="mono--w" href="/privacy">Privacy Policy</a>.</p></div>
@@ -170,13 +168,13 @@
 <footer class="footer ${el.dataset.variant === 'gap' ? 'footer--gap' : 'footer--join'}">
   <div class="footer__img img" data-img="/assets/img/photos/footer-1000.webp" data-img-m="/assets/img/photos/footer-600.webp">
     <span class="grain"></span><span class="footer__dots"></span>
-    <div class="footer__brand">${brand()}<span class="sep"></span><span class="mono mono--9 mono--w">Website and Automation studio</span></div>
+    <div class="footer__brand">${brand()}<span class="sep"></span><span class="mono mono--9 mono--w">Website studio</span></div>
   </div>
   <div class="footer__body">
     <a class="footer__mail" href="mailto:${MAIL}">${MAIL}</a>
     <a class="mono mono--11" href="${TEL}">${PHONE}</a>
     ${igLink('mono mono--11')}
-    <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Demo websites</a><a class="tag" href="/automation">Automation · Soon</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
+    <nav class="tags"><a class="tag" href="/">Home</a><a class="tag" href="/websites">Demo websites</a><a class="tag" href="/about">About</a><a class="tag" href="/contact">Contact</a></nav>
     <p class="p11 footer__copy">© 2026 MANGOS.<br/>All rights reserved.</p>
     <div class="footer__links p11"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><button type="button" data-consent-open>Cookie settings</button></div>
   </div>

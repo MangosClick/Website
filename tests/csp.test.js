@@ -31,6 +31,13 @@ test('vercel.json CSP is identical to the one server.js builds', () => {
   assert.equal(csp.value, serverCsp());
 });
 
+test('vercel.json Permissions-Policy is identical to the one server.js sends', () => {
+  const policy = vercelHeaders().find((h) => h.key === 'Permissions-Policy');
+  const local = read('server.js').match(/'Permissions-Policy': '([^']*)'/);
+  assert.ok(policy && local, 'Permissions-Policy missing from vercel.json or server.js');
+  assert.equal(local[1], policy.value);
+});
+
 // Sources of one directive, e.g. directiveSources('img-src') -> ['\'self\'', 'data:', ...]
 const directiveSources = (name) => {
   const csp = vercelHeaders().find((h) => h.key === 'Content-Security-Policy');

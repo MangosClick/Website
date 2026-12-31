@@ -522,15 +522,6 @@ a.feature__img:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .nf__num { font-size: 90px; line-height: 1; letter-spacing: -.04em; margin-top: 16px; }
 .nf__card .vline { margin: 24px auto; }
 .nf__card .p13 { max-width: 230px; margin: 0 auto 30px; }
-.nf__scroll { margin-top: 22px; }
-/* Automation page: the coming-soon card sits left of the clinic heading */
-.auto-services { padding-top: calc(var(--nav-h) + 100px); }
-.auto-services .services__head { align-items: start; }
-.auto-soon { background: var(--surface); justify-self: center; }
-.auto-scroll { margin-top: 40px; }
-.nf__scroll .circ { animation: nfBob 1.8s var(--ease) infinite; }
-.nf__scroll .circ svg { transform: rotate(90deg); }
-@keyframes nfBob { 50% { transform: translateY(4px); } }
 
 /* ---------- Loading screen ---------- */
 /* Cover from the first paint until the loader mounts; auto-hides if JS never runs */
@@ -644,7 +635,6 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .legal__aside { position: static; margin-bottom: 60px; }
   .about-hero, .cs-hero, .legal, .split-hero { padding-top: calc(var(--nav-h) + 80px); }
   .nf__card { width: calc(100% - 32px); }
-  .auto-soon { width: 100%; margin-bottom: 50px; }
 }
 
 @media (max-width: 809px) {
@@ -658,10 +648,6 @@ html.is-loading { background: var(--surface); }   /* the reserved gutter beside 
   .reveal { opacity: 1; transform: none; }
 }
 
-/* "Soon" tag on links to pages that aren't live yet (Automation) */
-a[data-soon]::after { content: "Soon"; display: inline-flex; align-items: center; height: 14px; margin-left: 6px; padding: 0 6px; border-radius: 50px; background: var(--accent); color: var(--bg); font-family: var(--mono); font-size: 8px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; vertical-align: middle; }
-.menu__links a[data-soon]::after { margin-left: 10px; vertical-align: .6em; }
-.nf__tags { justify-content: center; margin-bottom: 24px; }
 
 /* ---------- Mango chat bubble (assets/js/chat.js) ---------- */
 .mchat { --mchat-glass: rgba(16, 16, 16, .5); position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 50; font-family: var(--sans); }

@@ -133,7 +133,6 @@ const WORD_CASES = [
   ['I want to update my database', /^Great question!/, null],
   ['Can we get a quote?', /fixed price/, '/contact'],
   ['How does the process work?', /nice and simple/, '/#process'],
-  ['Can you build a chatbot?', /automation/i, '/automation'],
   ['Please email me', /awin@mangos\.click/, '/contact'],
   ['Do you do SEO?', /SEO basics/, '/#faq'],
   ['What are your terms?', /Terms of Service/, '/terms'],
@@ -285,23 +284,69 @@ for (const [text, re] of VARIANT_CASES) {
   });
 }
 
-// Clinic automation questions go to the Automation page, not the Hushwell website demo
-const CLINIC_AUTOMATION_CASES = [
+// Automation is not a service: these get a positive, website-focused answer and the contact page
+const AUTOMATION_CASES = [
   'Do you do automation for clinics?',
   'Can you send appointment reminders for my dental clinic?',
   'I need no-show reminders for my clinic',
   'patient follow-ups after consultation',
   'I run a clinic. Do you do automation?',
   'follow up with my patients',
+  'Can you build a chatbot?',
+  'what automation is coming?',
+  'Do you set up AI agents?',
+  'Can you automate my workflow?',
+  'Do you do recall messages?',
+  'Can you add a chatbot to my website?',
 ];
-for (const text of CLINIC_AUTOMATION_CASES) {
-  test(`fallback: "${text}" gets the clinic automation answer`, async () => {
+for (const text of AUTOMATION_CASES) {
+  test(`fallback: "${text}" gets the website-focused answer`, async () => {
     const body = await ask(text);
-    assert.match(body.reply, /clinic automation is coming soon/i);
-    assert.equal(body.link && body.link.href, '/automation');
+    assert.match(body.reply, /websites/i);
+    assert.match(body.reply, /\*\*WhatsApp us\*\*|\*\*[^*]*call back\*\*/);
+    assert.match(body.reply, /\+91 6238486584/);
+    assert.doesNotMatch(body.reply, /coming soon|automat|first in line/i);
     assert.doesNotMatch(body.reply, NEGATIVE);
+    assert.equal(body.link && body.link.href, '/contact');
   });
 }
+
+// Everyday wording and founder questions that must not be read as an automation request
+const GREAT = [/^Great question!/, null];
+const FOUNDER = [/^MANGOS was started by \*\*Awin\*\*/, '/about'];
+const NOT_AUTOMATION_CASES = [
+  ['Will you follow up after the website is live?', ...GREAT],
+  ['Do you follow up after launch?', ...GREAT],
+  ['Can you remind me how long it takes?', /live in about two weeks/, '/#faq'],
+  ['Did Awin study automation?', ...FOUNDER],
+  ['Do you have a B.Tech in Automation?', ...FOUNDER],
+  ['Who is the founder? Does he do AI?', ...FOUNDER],
+  // A website or site in the message means they are asking about a website (chatbots are the exception)
+  ['I want a website for my AI startup', ...GREAT],
+  ['Do you build websites for automation companies?', ...GREAT],
+  ['Do you use AI to build sites?', ...GREAT],
+  ['Are you a bot?', ...GREAT],
+  ['I sell product recalls insurance', ...GREAT],
+  ['I want online booking with reminders for my salon website', ...GREAT],
+];
+for (const [text, re, href] of NOT_AUTOMATION_CASES) {
+  test(`fallback: "${text}" is not treated as automation`, async () => {
+    const body = await ask(text);
+    assert.doesNotMatch(body.reply, /thinking ahead/);
+    assert.match(body.reply, re);
+    assert.equal(body.link && body.link.href, href);
+  });
+}
+
+test('fallback: "my patients need a follow up" gets the website-focused answer', async () => {
+  const body = await ask('my patients need a follow up');
+  assert.match(body.reply, /thinking ahead/);
+  assert.equal(body.link.href, '/contact');
+});
+
+test('fallback: "I am a real estate agent" still gets Velmora', async () => {
+  assert.equal((await ask('I am a real estate agent')).link.href, '/websites#velmora');
+});
 
 const CLINIC_WEBSITE_CASES = [
   'I run a dental clinic, do you build websites?',
@@ -316,12 +361,6 @@ for (const text of CLINIC_WEBSITE_CASES) {
   });
 }
 
-test('fallback: the general automation answer mentions the clinic set', async () => {
-  const body = await ask('what automation is coming?');
-  assert.match(body.reply, /clinics/);
-  assert.equal(body.link.href, '/automation');
-});
-
 // Founder questions get Awin's background, never the generic studio answer
 const FOUNDER_CASES = ['Who is the founder?', 'Tell me about Awin', 'who started mangos', 'Who owns MANGOS?', 'Who is the owner of MANGOS?'];
 for (const text of FOUNDER_CASES) {
@@ -331,6 +370,20 @@ for (const text of FOUNDER_CASES) {
     assert.match(body.reply, /B\.Tech in Automation and Robotics/);
     assert.equal(body.link && body.link.href, '/about');
     assert.doesNotMatch(body.reply, NEGATIVE);
+  });
+}
+
+// The founder answer only jumps the queue for questions about MANGOS's own founder
+const VISITOR_CASES = [
+  ["I'm the founder of a startup, how long does it take?", /live in about two weeks/, '/#faq'],
+  ['who made the Hushwell demo', /Hushwell/, '/websites#hushwell'],
+];
+for (const [text, re, href] of VISITOR_CASES) {
+  test(`fallback: "${text}" does not get the founder answer`, async () => {
+    const body = await ask(text);
+    assert.match(body.reply, re);
+    assert.doesNotMatch(body.reply, /B\.Tech/);
+    assert.equal(body.link && body.link.href, href);
   });
 }
 
@@ -344,6 +397,37 @@ test('knowledge: founder facts are in api/knowledge.md', () => {
   const facts = require('node:fs').readFileSync(path.join(__dirname, '..', 'api', 'knowledge.md'), 'utf8');
   assert.match(facts, /## Founder/);
   assert.match(facts, /B\.Tech in Automation and Robotics/);
+});
+
+test('knowledge: no automation section and nothing "coming soon"', () => {
+  const facts = require('node:fs').readFileSync(path.join(__dirname, '..', 'api', 'knowledge.md'), 'utf8');
+  assert.doesNotMatch(facts, /## Automation/);
+  assert.doesNotMatch(facts, /coming soon/i);
+});
+
+test('pages: the bot source never names /automation', () => {
+  const src = require('node:fs').readFileSync(CHAT, 'utf8');
+  assert.doesNotMatch(src, /\/automation/);
+});
+
+test('groq: /automation is not an allowed link and the prompt is websites only', async (t) => {
+  let sent;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    sent = JSON.parse(init.body);
+    const content = JSON.stringify({ reply: 'Hello there', link: '/automation', highlights: [] });
+    return { ok: true, status: 200, json: async () => ({ choices: [{ finish_reason: 'stop', message: { content } }] }) };
+  });
+  const { body } = await call(load('fake-key'), 'hi');
+  assert.equal(body.link, null);
+  assert.ok(!sent.response_format.json_schema.schema.properties.link.enum.includes('/automation'));
+  const system = sent.messages[0].content;
+  assert.match(system, /focuses on websites only/);
+  assert.doesNotMatch(system, /Things that are coming soon|Automation page|## Automation/);
+  const rule = system.split('\n').find((line) => line.includes('focuses on websites only'));
+  assert.match(rule, /never say we don't offer or don't do something/);
+  assert.match(rule, /no negative wording at all/);
+  assert.match(rule, /Never describe or offer chat widgets, chatbots, live chat, reminders or any feature that isn't in <knowledge>/);
+  assert.match(rule, /only chat feature .* is the WhatsApp chat button on sites/);
 });
 
 // Daily cap counts Groq calls, not visitor requests (a retry is a second call)

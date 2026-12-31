@@ -1,12 +1,22 @@
 {
   "redirects": [
     {
+      "source": "/automation",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
+      "source": "/automation.html",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:page(websites|automation|about|contact|privacy|terms).html",
+      "source": "/:page(websites|about|contact|privacy|terms).html",
       "destination": "/:page",
       "permanent": true
     },
@@ -43,7 +53,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(websites|automation|about|contact|privacy|terms)",
+      "source": "/:page(websites|about|contact|privacy|terms)",
       "destination": "/:page.html"
     }
   ],

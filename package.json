@@ -2,7 +2,7 @@
   "name": "mangos-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Static MANGOS website + automation studio site",
+  "description": "Static MANGOS website studio site",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

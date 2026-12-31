@@ -200,21 +200,6 @@
       $('.qa__i', qa).addEventListener('click', toggle);
     });
 
-    // Pre-pick "What do you need?": /contact?need=automation, or any form on the automation page.
-    // Links to the contact page from the automation page carry the choice along.
-    const onAutomation = document.body.dataset.page === 'automation';
-    const wantNeed = new URLSearchParams(location.search).get('need') || (onAutomation ? 'automation' : '');
-    if (wantNeed) $$('select[name="need"]').forEach((sel) => {
-      const opt = [...sel.options].find((o) => o.value === wantNeed);
-      if (opt) opt.selected = opt.defaultSelected = true;
-    });
-    if (onAutomation) {
-      const tag = (a) => { if (/\/contact(\.html)?$/.test(a.pathname) && !a.search) a.search = '?need=automation'; };
-      $$('a[href]').forEach(tag);
-      // Links added later (e.g. the chat panel) get tagged as they are clicked
-      document.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (a) tag(a); }, true);
-    }
-
     // Custom dropdowns: the native <select> stays (hidden) as the form value;
     // a styled button + listbox replaces the plain OS popup
     const dds = [];

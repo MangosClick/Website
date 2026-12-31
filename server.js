@@ -30,7 +30,7 @@ const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'SAMEORIGIN',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Content-Security-Policy': [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://tagmanager.google.com",
@@ -59,10 +59,17 @@ http.createServer((req, res) => {
   if (urlPath === '/api/chat') return chat(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
 
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+
+  // The retired Automation page, same temporary redirect as vercel.json
+  if (/^\/automation(\.html)?$/.test(urlPath)) {
+    res.writeHead(307, { Location: '/websites' + query });
+    return res.end();
+  }
+
   // Clean URLs, same as vercel.json: /about serves about.html, /about.html redirects to /about
   const page = urlPath.match(/^\/([\w-]+)(\.html)?$/);
   if (page && page[2] && page[1] !== '404') {
-    const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
     res.writeHead(308, { Location: (page[1] === 'index' ? '/' : '/' + page[1]) + query });
     return res.end();
   }

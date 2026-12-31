@@ -9,7 +9,6 @@
   const TIPS = {
     home: ['Need any help? 👋', 'Want to see our demo websites?', 'Curious how long a website takes?', 'Got a business? Ask me how a site could help 🥭'],
     websites: ['Like one of these? Ask me about it 🙂', 'Want a site like this for your business?', 'Need help picking a demo to try?'],
-    automation: ['Curious what we could automate for you?', 'Want to be first in line? Ask me 👋'],
     about: ['Any questions about us? Just ask 🙂', 'Want to know how we work?'],
     contact: ['Not sure what to pick? I can help 🙂', 'Got a question before you send?'],
   };
